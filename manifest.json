@@ -1,0 +1,16 @@
+{
+  "name": "K-Note EPS",
+  "short_name": "K-Note EPS",
+  "start_url": "/k-note-eps/",
+  "scope": "/k-note-eps/",
+  "display": "standalone",
+  "background_color": "#f0f4f8",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
