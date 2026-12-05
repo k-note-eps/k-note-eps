@@ -1,16 +1,17 @@
 {
-  "name": "K-Note EPS",
+  "name": "Catatan Kosakata EPS-TOPIK",
   "short_name": "K-Note EPS",
-  "start_url": "/k-note-eps/",
-  "scope": "/k-note-eps/",
+  "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f0f4f8",
-  "theme_color": "#2563eb",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
   "icons": [
     {
-      "src": "icon.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "src": "data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 512 512
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }
+
