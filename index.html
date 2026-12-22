@@ -1,195 +1,107 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hafal Korea</title>
-  <style>
-    body{font-family:sans-serif;background:#f0f4f8;margin:0;padding:20px;display:flex;justify-content:center}
-    .box{background:#fff;padding:22px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.08);width:100%;max-width:400px}
-    h2{text-align:center;color:#1e293b;margin:0 0 6px}
-    .sub{text-align:center;color:#64748b;font-size:13px;margin-bottom:16px}
-    .card{background:#eff6ff;border:1px solid #bfdbfe;padding:20px;border-radius:12px;text-align:center;margin-bottom:14px}
-    .badge{display:inline-block;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:700;margin-bottom:8px}
-    .b0{background:#e0e7ff;color:#3730a3}.b1{background:#fef3c7;color:#b45309}.b2{background:#dcfce7;color:#15803d}
-    .hg{font-size:34px;font-weight:700;color:#1d4ed8}.{font-size:14px;color:#475569;margin-top:4px}
-    input{width:100%;padding:11px;margin:5px 0;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
-    button{width:100%;padding:12px;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;margin-top:6px}
-    .btn1{background:#2563eb;color:#fff}.btn2{background:#e2e8f0;color:#334155}
-    .suara{width:auto;background:#dbeafe;color:#1e40af;padding:6px 14px;border-radius:20px;font-size:12px;margin-top:10px}
-    .msg{text-align:center;font-weight:700;font-size:13px;margin-top:8px;min-height:18px}
-    .hide{display:none}
-    ul{list-style:none;padding:0;margin:12px 0 0}
-    li{background:#f8fafc;border:1px solid #e2e8f0;padding:10px;border-radius:8px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
-    .tgl{font-size:11px;color:#64748b;display:block;margin-top:3px}
-    .aksi{display:flex;gap:5px}.aksi button{width:auto;margin:0;padding:6px 9px;font-size:12px}
-  </style>
-  <link rel="manifest" href="manifest.json">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>K-Note EPS</title><link rel="manifest" href="manifest.json">
+<style>
+body{font-family:sans-serif;background:#f0f4f8;margin:0;padding:16px;display:flex;justify-content:center;color:#1e293b}
+.box{background:#fff;padding:22px;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.07);width:100%;max-width:420px;box-sizing:border-box}
+h2{text-align:center;color:#0f172a;margin:0 0 4px;font-size:21px}.sub{text-align:center;color:#64748b;font-size:13px;margin-bottom:18px}.hide{display:none!important}
+.grid{display:grid;gap:12px}.mcard{display:flex;align-items:center;gap:14px;padding:16px;border-radius:14px;text-decoration:none;border:1px solid #e2e8f0;background:#f8fafc;cursor:pointer;text-align:left}
+.ico{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.cb .ico{background:#dbeafe;color:#1d4ed8}.ct .ico{background:#ccfbf1;color:#0f766e}.ci .ico{background:#e0e7ff;color:#4338ca}
+.mt{font-size:16px;font-weight:700;color:#0f172a;display:block}.md{font-size:12px;color:#64748b;display:block;margin-top:3px}
+.bhome{background:#e2e8f0;color:#334155;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;border:none;cursor:pointer;margin-bottom:12px}
+.card{background:#eff6ff;border:1px solid #bfdbfe;padding:20px;border-radius:12px;text-align:center;margin-bottom:14px}
+.badge{display:inline-block;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:700;margin-bottom:8px}
+.b0{background:#e0e7ff;color:#3730a3}.b1{background:#fef3c7;color:#b45309}.b2{background:#dcfce7;color:#15803d}
+.hg{font-size:34px;font-weight:700;color:#1d4ed8}.rm{font-size:14px;color:#475569;margin-top:4px}
+input{width:100%;padding:11px;margin:5px 0;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+.btn{width:100%;padding:12px;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;margin-top:6px}
+.btn1{background:#2563eb;color:#fff}.btn2{background:#e2e8f0;color:#334155}
+.suara{background:#dbeafe;color:#1e40af;padding:6px 14px;border-radius:20px;font-size:12px;margin-top:10px;border:none;font-weight:700;cursor:pointer}
+.msg{text-align:center;font-weight:700;font-size:13px;margin-top:8px;min-height:18px}
+ul{list-style:none;padding:0;margin:12px 0 0}li{background:#f8fafc;border:1px solid #e2e8f0;padding:10px;border-radius:8px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.tgl{font-size:11px;color:#64748b;display:block;margin-top:3px}.aksi{display:flex;gap:5px}.aksi button{padding:6px 9px;font-size:12px;border:none;border-radius:6px;cursor:pointer}
+</style>
 </head>
 <body>
 <div class="box">
   <div id="kuis" class="hide">
-    <h2 id="jdl">Uji Hafalan!</h2>
-    <p class="sub" id="info"></p>
-    <div class="card">
-      <div id="bdg" class="badge"></div>
-      <div class="hg" id="s-hg"></div>
-      <div class="rm" id="s-rm"></div>
-      <button class="suara" onclick="suara(soal[idx].hangul)">🔊 Suara</button>
-    </div>
-    <input type="text" id="jwb" placeholder="Arti bahasa Indonesia..." onkeypress="if(event.key==='Enter') cek()">
-    <button class="btn1" onclick="cek()">Cek Jawaban</button>
+    <h2 id="jdl">Uji Hafalan!</h2><p class="sub" id="info"></p>
+    <div class="card"><div id="bdg" class="badge"></div><div class="hg" id="s-hg"></div><div class="rm" id="s-rm"></div><button class="suara" onclick="suara(soal[idx].hangul)">🔊 Suara</button></div>
+    <input id="jwb" placeholder="Arti bahasa Indonesia..." onkeypress="if(event.key==='Enter')cek()">
+    <button class="btn btn1" onclick="cek()">Cek Jawaban</button>
+    <button id="bBatal" class="btn btn2 hide" onclick="keBeranda()">⬅️ Kembali ke Beranda</button>
     <p class="msg" id="msg-k"></p>
   </div>
+
+  <div id="beranda" class="hide">
+    <h2>🇰🇷 K-Note EPS</h2><p class="sub">Pilih ruang belajar bahasa Korea hari ini</p>
+    <div class="grid">
+      <button class="mcard cb" onclick="keHarian()"><div class="ico">📝</div><div><span class="mt">Kosakata Hari Ini</span><span class="md" id="infKata">Catat kata baru & uji hafalan harian</span></div></button>
+      <a href="test.html" class="mcard ct"><div class="ico">🖼️</div><div><span class="mt">Kosakata Bergambar</span><span class="md">Hafalan visual EPS-TOPIK per Bab</span></div></a>
+      <a href="sinonim_antonim.html" class="mcard ci"><div class="ico">🔄</div><div><span class="mt">Sinonim & Antonim</span><span class="md">Persamaan (=) & lawan kata (↔) EPS-TOPIK</span></div></a>
+    </div>
+  </div>
+
   <div id="utama" class="hide">
-    <h2>Kosakata Korea Hari Ini</h2>
-    <p class="sub">Input kata baru hari ini, uji besok & evaluasi di hari ke-7.</p>
-    <input type="text" id="i-hg" placeholder="Hangul (contoh: 사랑)">
-    <input type="text" id="i-rm" placeholder="Cara baca (contoh: sarang)">
-    <input type="text" id="i-ar" placeholder="Arti (contoh: cinta)">
-    <button class="btn1" onclick="simpan()">+ Simpan Kosakata Baru</button>
-    <button class="btn2" onclick="latih()">🔄 Latih Semua Sekarang</button>
-    <a href="test.html" style="display:block; text-align:center; background:#0f766e; color:#fff; padding:12px; border-radius:8px; font-size:14px; font-weight:700; text-decoration:none; margin-top:8px;">🖼️ Kosakata Bergambar EPS-TOPIK</a>
-<a href="sinonim_antonim.html" style="display:block; text-align:center; background:#4f46e5; color:#fff; padding:12px; border-radius:8px; font-size:14px; font-weight:700; text-decoration:none; margin-top:8px;">🔄 Sinonim & Antonim EPS-TOPIK</a>
+    <button class="bhome" onclick="keBeranda()">⬅️ Beranda</button>
+    <h2>Kosakata Korea Hari Ini</h2><p class="sub">Input kata baru hari ini, uji besok & evaluasi hari ke-7.</p>
+    <input id="i-hg" placeholder="Hangul (contoh: 사랑)"><input id="i-rm" placeholder="Cara baca (contoh: sarang)"><input id="i-ar" placeholder="Arti (contoh: cinta)">
+    <button class="btn btn1" onclick="simpan()">+ Simpan Kosakata Baru</button>
+    <button class="btn btn2" onclick="latih()">🔄 Latih Semua Sekarang</button>
     <p class="msg" id="msg-s" style="color:#15803d"></p>
     <hr style="border:0;border-top:1px solid #e2e8f0;margin:16px 0">
-    <strong style="font-size:15px;color:#334155">Daftar Hafalan (<span id="tot">0</span>)</strong>
-    <ul id="list"></ul>
+    <strong style="font-size:15px;color:#334155">Daftar Hafalan (<span id="tot">0</span>)</strong><ul id="list"></ul>
   </div>
 </div>
+
 <script>
-  const tgl = (h=0) => { const d=new Date(); d.setDate(d.getDate()+h); return d.toISOString().split('T')[0]; };
-  const beda = (a,b) => Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000);
-  const ini = tgl(0);
-  const kataPembuka = [
-    {hangul:"안녕하세요",roman:"annyeonghaseyo",arti:"halo"},
-    {hangul:"감사합니다",roman:"gamsahamnida",arti:"terima kasih"},
-    {hangul:"물",roman:"mul",arti:"air"},
-    {hangul:"밥",roman:"bap",arti:"nasi"},
-    {hangul:"사랑",roman:"sarang",arti:"cinta"}
-  ];
-  let sudahPembuka = localStorage.getItem('sudahPembukaKorea') === 'true';
-  let data = [];
-  try {
-    const r = JSON.parse(localStorage.getItem('kosakataKoreaUser'));
-    data = Array.isArray(r) ? r : [];
-  } catch(e) { data = []; }
-  let soal = [], idx = 0, mode = 'harian';
+const $=id=>document.getElementById(id),tgl=(h=0)=>{const d=new Date();d.setDate(d.getDate()+h);return d.toISOString().split('T')[0]},beda=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5),ini=tgl(0);
+const pembuka=[{hangul:"안녕하세요",roman:"annyeonghaseyo",arti:"halo"},{hangul:"감사합니다",roman:"gamsahamnida",arti:"terima kasih"},{hangul:"물",roman:"mul",arti:"air"},{hangul:"밥",roman:"bap",arti:"nasi"},{hangul:"사랑",roman:"sarang",arti:"cinta"}];
+let okPembuka=localStorage.getItem('sudahPembukaKorea')==='true',data=[],soal=[],idx=0,mode='harian';
+try{const r=JSON.parse(localStorage.getItem('kosakataKoreaUser'));data=Array.isArray(r)?r:[]}catch(e){}
 
-  function mulai() {
-    if (!sudahPembuka) {
-      mode = 'pembuka';
-      soal = [...kataPembuka];
-    } else {
-      const h7 = data.some(x => beda(x.tglBuat, ini) >= 6 && !x.lulusMingguan);
-      if (h7) {
-        mode = 'mingguan';
-        soal = data.filter(x => { const u=beda(x.tglBuat, ini); return u>=1 && u<=6 && !x.lulusMingguan; });
-      } else {
-        mode = 'harian';
-        soal = data.filter(x => beda(x.tglBuat, ini) >= 1 && !x.lulusHarian);
-      }
-    }
-    document.getElementById('kuis').classList.toggle('hide', soal.length === 0);
-    document.getElementById('utama').classList.toggle('hide', soal.length > 0);
-    soal.length > 0 ? tampil() : render();
-  }
+function tutup(){['kuis','beranda','utama'].forEach(i=>$(i).classList.add('hide'))}
+function keBeranda(){tutup();$('beranda').classList.remove('hide');$('infKata').innerText=data.length?`${data.length} kosakata tersimpan • Uji otomatis besok`:'Catat kata baru & uji hafalan harian'}
+function keHarian(){tutup();$('utama').classList.remove('hide');render()}
+function suara(t){if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}}
 
-  function suara(t) {
-    if ('speechSynthesis' in window) {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(t); u.lang='ko-KR'; u.rate=0.85; speechSynthesis.speak(u);
-    }
-  }
-
-  function tampil() {
-    const s = soal[idx], b = document.getElementById('bdg');
-    document.getElementById('info').innerText = `Soal ${idx+1} dari ${soal.length}`;
-    document.getElementById('s-hg').innerText = s.hangul;
-    document.getElementById('s-rm').innerText = `(${s.roman})`;
-    if (mode === 'pembuka') {
-      document.getElementById('jdl').innerText = 'Kuis Pembuka Aplikasi';
-      b.className = 'badge b0'; b.innerText = 'Syarat Masuk Pertama Kali';
-    } else if (mode === 'mingguan') {
-      document.getElementById('jdl').innerText = 'Evaluasi Hari Ke-7!';
-      b.className = 'badge b2'; b.innerText = `Rekap 6 Hari Lalu (${s.tglBuat})`;
-    } else if (mode === 'manual') {
-      document.getElementById('jdl').innerText = 'Latihan Bebas';
-      b.className = 'badge b1'; b.innerText = 'Semua Kata';
-    } else {
-      document.getElementById('jdl').innerText = 'Uji Hafalan Kemarin!';
-      b.className = 'badge b1'; b.innerText = `Hafalan (${s.tglBuat})`;
-    }
-    document.getElementById('jwb').value = '';
-    document.getElementById('msg-k').innerText = '';
-  }
-
-  function cek() {
-    const j = document.getElementById('jwb').value.trim().toLowerCase(), s = soal[idx];
-    if (j === s.arti.trim().toLowerCase()) {
-      if (mode !== 'pembuka') {
-        const i = data.findIndex(x => x.id === s.id);
-        if (i !== -1) {
-          if (mode==='harian') data[i].lulusHarian = true;
-          if (mode==='mingguan') { data[i].lulusHarian = true; data[i].lulusMingguan = true; }
-          localStorage.setItem('kosakataKoreaUser', JSON.stringify(data));
-        }
-      }
-      idx++;
-      if (idx < soal.length) {
-        tampil();
-      } else {
-        if (mode === 'pembuka') {
-          sudahPembuka = true;
-          localStorage.setItem('sudahPembukaKorea', 'true');
-        }
-        idx = 0;
-        mulai();
-      }
-    } else {
-      const m = document.getElementById('msg-k'); m.style.color='#dc2626'; m.innerText='Belum tepat, coba lagi!';
-    }
-  }
-
-  function simpan() {
-    const hangul=document.getElementById('i-hg').value.trim(), roman=document.getElementById('i-rm').value.trim(), arti=document.getElementById('i-ar').value.trim();
-    if (!hangul || !roman || !arti) return alert('Isi semua kolom dulu.');
-    data.push({id:Date.now(), hangul, roman, arti, tglBuat:ini, lulusHarian:false, lulusMingguan:false});
-    localStorage.setItem('kosakataKoreaUser', JSON.stringify(data));
-    ['i-hg','i-rm','i-ar'].forEach(id => document.getElementById(id).value='');
-    const m = document.getElementById('msg-s'); m.innerText='Tersimpan! Diuji besok & hari ke-7.';
-    setTimeout(() => m.innerText='', 2500);
-    render();
-  }
-
-  function latih() {
-    if (!data.length) return alert('Daftar masih kosong.');
-    mode='manual'; soal=[...data]; idx=0;
-    document.getElementById('utama').classList.add('hide');
-    document.getElementById('kuis').classList.remove('hide');
-    tampil();
-  }
-
-  function hapus(i) {
-    if (confirm('Hapus kata ini?')) {
-      data.splice(i,1); localStorage.setItem('kosakataKoreaUser', JSON.stringify(data)); render();
-    }
-  }
-
-  function render() {
-    const ul = document.getElementById('list'); ul.innerHTML = '';
-    document.getElementById('tot').innerText = data.length;
-    data.forEach((x,i) => {
-      const st = x.lulusMingguan ? 'Lulus Mingguan' : (x.lulusHarian ? 'Tunggu Hari Ke-7' : 'Uji Besok');
-      ul.innerHTML += `<li><div><strong>${x.hangul}</strong> (${x.roman}) - ${x.arti}<span class="tgl">${x.tglBuat} • ${st}</span></div><div class="aksi"><button style="background:#e0f2fe;color:#0369a1" onclick="suara('${x.hangul}')">🔊</button><button style="background:#fee2e2;color:#b91c1c" onclick="hapus(${i})">✕</button></div></li>`;
-    });
-  }
-  mulai();
+function mulai(){
+  if(!okPembuka){mode='pembuka';soal=[...pembuka]}
+  else if(data.some(x=>beda(x.tglBuat,ini)>=6&&!x.lulusMingguan)){mode='mingguan';soal=data.filter(x=>{const u=beda(x.tglBuat,ini);return u>=1&&u<=6&&!x.lulusMingguan})}
+  else{mode='harian';soal=data.filter(x=>beda(x.tglBuat,ini)>=1&&!x.lulusHarian)}
+  tutup();
+  if(soal.length){$('kuis').classList.remove('hide');$('bBatal').classList.add('hide');tampil()}else keBeranda();
+}
+function tampil(){
+  const s=soal[idx],b=$('bdg'),m={pembuka:['Kuis Pembuka Aplikasi','badge b0','Syarat Masuk'],mingguan:['Evaluasi Hari Ke-7!','badge b2',`Rekap (${s.tglBuat})`],manual:['Latihan Bebas','badge b1','Semua Kata'],harian:['Uji Hafalan Kemarin!','badge b1',`Hafalan (${s.tglBuat})`]};
+  $('info').innerText=`Soal ${idx+1} dari ${soal.length}`;$('s-hg').innerText=s.hangul;$('s-rm').innerText=`(${s.roman})`;
+  [$('jdl').innerText,b.className,b.innerText]=m[mode];$('jwb').value='';$('msg-k').innerText='';
+}
+function cek(){
+  const s=soal[idx];
+  if($('jwb').value.trim().toLowerCase()===s.arti.trim().toLowerCase()){
+    if(mode!=='pembuka'&&mode!=='manual'){const i=data.findIndex(x=>x.id===s.id);if(i>-1){if(mode==='harian')data[i].lulusHarian=true;if(mode==='mingguan')data[i].lulusHarian=data[i].lulusMingguan=true;localStorage.setItem('kosakataKoreaUser',JSON.stringify(data))}}
+    if(++idx<soal.length)tampil();else{if(mode==='pembuka'){okPembuka=true;localStorage.setItem('sudahPembukaKorea','true')}idx=0;mode==='manual'?keHarian():mulai()}
+  }else{$('msg-k').style.color='#dc2626';$('msg-k').innerText='Belum tepat, coba lagi!'}
+}
+function simpan(){
+  const hangul=$('i-hg').value.trim(),roman=$('i-rm').value.trim(),arti=$('i-ar').value.trim();
+  if(!hangul||!roman||!arti)return alert('Isi semua kolom dulu.');
+  data.push({id:Date.now(),hangul,roman,arti,tglBuat:ini,lulusHarian:false,lulusMingguan:false});
+  localStorage.setItem('kosakataKoreaUser',JSON.stringify(data));['i-hg','i-rm','i-ar'].forEach(i=>$(i).value='');
+  $('msg-s').innerText='Tersimpan! Diuji besok & hari ke-7.';setTimeout(()=>$('msg-s').innerText='',2500);render();
+}
+function latih(){if(!data.length)return alert('Daftar masih kosong.');mode='manual';soal=[...data];idx=0;tutup();$('kuis').classList.remove('hide');$('bBatal').classList.remove('hide');tampil()}
+function hapus(i){if(confirm('Hapus kata ini?')){data.splice(i,1);localStorage.setItem('kosakataKoreaUser',JSON.stringify(data));render()}}
+function render(){
+  $('list').innerHTML='';$('tot').innerText=data.length;
+  data.forEach((x,i)=>$('list').innerHTML+=`<li><div><strong>${x.hangul}</strong> (${x.roman}) - ${x.arti}<span class="tgl">${x.tglBuat} • ${x.lulusMingguan?'Lulus Mingguan':x.lulusHarian?'Tunggu Hari Ke-7':'Uji Besok'}</span></div><div class="aksi"><button style="background:#e0f2fe;color:#0369a1" onclick="suara('${x.hangul}')">🔊</button><button style="background:#fee2e2;color:#b91c1c" onclick="hapus(${i})">✕</button></div></li>`);
+}
+mulai();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script>
-    <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js');
-  }
-    </script>    
 </body>
 </html>
