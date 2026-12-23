@@ -94,7 +94,7 @@ const motivasi=[{h:"노력은 배신하지 않는다",r:"Noryeogeun baesinhaji a
 const mv=motivasi[Math.floor(Math.random()*motivasi.length)];
 $('q-hg').innerText=mv.h;$('q-rm').innerText=`(${mv.r})`;$('q-ar').innerText=mv.a;
 function bukaGerbang(){const g=$('gerbang');if(g&&!g.classList.contains('buka')){g.classList.add('buka');setTimeout(()=>g.remove(),1300)}}
-window.addEventListener('load',()=>{if(location.hash==='#beranda'){if($('gerbang'))$('gerbang').remove();bukaBeranda();history.replaceState(null,'','index.html')}else{setTimeout(bukaGerbang,1100)}});
+window.addEventListener('load',()=>{if(location.search.includes('beranda=1')||location.hash==='#beranda'||sessionStorage.getItem('keBeranda')==='1'){sessionStorage.removeItem('keBeranda');if($('gerbang'))$('gerbang').remove();bukaBeranda();history.replaceState(null,'','index.html')}else{setTimeout(bukaGerbang,1100)}});
 const tgl=(h=0)=>{const d=new Date();d.setDate(d.getDate()+h);return d.toISOString().split('T')[0]},beda=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5),ini=tgl(0);
 const pembuka=[{hangul:"안녕하세요",roman:"annyeonghaseyo",arti:"halo"},{hangul:"감사합니다",roman:"gamsahamnida",arti:"terima kasih"},{hangul:"물",roman:"mul",arti:"air"},{hangul:"밥",roman:"bap",arti:"nasi"},{hangul:"사랑",roman:"sarang",arti:"cinta"}];
 let okPembuka=localStorage.getItem('sudahPembukaKorea')==='true',data=[],soal=[],idx=0,mode='harian';
