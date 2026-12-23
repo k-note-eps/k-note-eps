@@ -3,129 +3,155 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kosakata Bergambar - K-Note EPS</title>
+  <title>Kosakata Bergambar EPS-TOPIK</title>
   <style>
-    body{font-family:sans-serif;background:#f0f4f8;margin:0;padding:16px;display:flex;justify-content:center;color:#1e293b}
-    .box{background:#fff;padding:22px;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.07);width:100%;max-width:420px;box-sizing:border-box}
-    .btn-home{display:inline-block;background:#e2e8f0;color:#334155;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;margin-bottom:14px}
-    h2{text-align:center;color:#0f172a;margin:0 0 4px;font-size:20px}
-    .sub{text-align:center;color:#64748b;font-size:13px;margin-bottom:16px}
-    select{width:100%;padding:11px;border-radius:10px;border:1px solid #cbd5e1;font-size:14px;font-weight:700;color:#1e293b;margin-bottom:14px;background:#f8fafc}
-    .card{background:#f0fdfa;border:1px solid #99f6e4;padding:18px;border-radius:14px;text-align:center;margin-bottom:14px}
-    .img-wrap{width:100%;height:190px;background:#fff;border-radius:10px;border:1px solid #cbd5e1;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:12px}
-    .img-wrap img{max-width:100%;max-height:100%;object-fit:contain}
-    .hg{font-size:28px;font-weight:800;color:#0f766e}
-    .rm{font-size:14px;color:#475569;margin-top:2px}
-    .ar{font-size:16px;font-weight:700;color:#0f172a;margin-top:6px}
-    .suara{background:#ccfbf1;color:#0f766e;padding:7px 16px;border-radius:20px;font-size:12px;margin-top:10px;border:none;font-weight:700;cursor:pointer}
-    .nav{display:flex;gap:10px}
-    .btn{flex:1;padding:12px;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
-    .btn1{background:#0d9488;color:#fff}
-    .btn2{background:#e2e8f0;color:#334155}
-    .counter{text-align:center;font-size:12px;color:#64748b;margin-top:10px;font-weight:700}
+    body { font-family: sans-serif; background: #f1f5f9; margin: 0; padding: 16px; color: #1e293b; }
+    .header { background: #1e3a8a; color: white; padding: 16px; border-radius: 12px; margin-bottom: 16px; }
+    .header h2 { margin: 0 0 4px 0; font-size: 19px; }
+    .header p { margin: 0; font-size: 13px; opacity: 0.9; }
+    select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 15px; background: white; font-weight: bold; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 24px; }
+    .card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.06); text-align: center; padding-bottom: 12px; border: 1px solid #e2e8f0; }
+    .card img { width: 100%; height: 120px; object-fit: contain; background: #fff; padding-top: 8px; box-sizing: border-box; }
+    .korea { font-size: 18px; font-weight: bold; color: #0f172a; margin: 8px 0 2px; }
+    .indo { font-size: 13px; color: #475569; margin: 0 0 8px; padding: 0 4px; }
+    .btn-audio { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; cursor: pointer; }
+    .btn-tes { width: 100%; padding: 14px; background: #16a34a; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; position: sticky; bottom: 16px; }
+    .quiz-box { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); text-align: center; }
+    .quiz-img { width: 100%; max-width: 240px; height: 180px; object-fit: contain; border-radius: 10px; border: 2px solid #e2e8f0; margin: 12px auto; display: block; background: #fff; padding: 8px; box-sizing: border-box; }
+    .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    .opt-btn { padding: 14px 8px; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 18px; font-weight: bold; color: #1e293b; cursor: pointer; }
+    .ok { background: #dcfce7 !important; border-color: #16a34a !important; color: #15803d !important; }
+    .no { background: #fee2e2 !important; border-color: #dc2626 !important; color: #b91c1c !important; }
+    .btn-back { background: #64748b; color: white; border: none; padding: 10px 16px; border-radius: 8px; font-size: 14px; margin-top: 16px; cursor: pointer; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-<div class="box">
-  <a href="index.html#beranda" class="btn-home">⬅️ Kembali ke Halaman Beranda</a>
-  <h2>🖼️ Kosakata Bergambar</h2>
-  <p class="sub">Hafalan visual EPS-TOPIK per Bab</p>
+  <div class="header">
+    <a href="index.html"#beranda style="display:inline-block; background:rgba(255,255,255,0.2); color:white; padding:6px 12px; border-radius:8px; text-decoration:none; font-size:13px; font-weight:bold; margin-bottom:10px;">⬅️ Kembali ke Beranda</a>
+    <h2>📚 Kosakata Bergambar EPS-TOPIK</h2>
+    <p>Hafalkan per bab, lalu uji ingatan tanpa arti Indonesia</p>
+  </div>
 
-  <select id="pilihBab" onchange="gantiBab()">
-    <option value="bab1">Bab 1: Perkenalan & Salam</option>
-    <option value="bab2">Bab 2: Benda Sehari-hari</option>
-    <option value="bab3">Bab 3: Tempat & Lokasi</option>
-    <option value="bab4">Bab 4: Aktivitas Harian</option>
-    <option value="bab5">Bab 5: Waktu & Hari</option>
-    <option value="bab6">Bab 6: Keluarga & Pekerjaan</option>
-  </select>
+  <div id="layarBelajar">
+    <select id="pilihBab" onchange="muatBab()">
+      <option value="bab1">Bab 1: Pekerjaan & Profesi (16 Kata)</option>
+      <option value="bab2">Bab 2: Benda Kantor & Sehari-hari (23 Kata)</option>
+      <option value="bab3">Bab 3: Furnitur, Elektronik & Tempat (28 Kata)</option>
+      <option value="bab4">Bab 4: Aktivitas & Benda Sehari-hari (22 Kata)</option>
+      <option value="bab5">Bab 5: Hari, Tanggal & Angka (53 Kata)</option>
+      <option value="bab6">Bab 6: Waktu & Rutinitas Harian (43 Kata)</option>
+    </select>
+    <div class="grid" id="wadahKartu"></div>
+    <button class="btn-tes" onclick="mulaiTes()">🎯 Selesai Hafal? Mulai Tes Akhir Bab</button>
+  </div>
 
-  <div class="card">
-    <div class="img-wrap">
-      <img id="gbr" src="" alt="Gambar Kosakata" onerror="this.src='https://placehold.co'">
+  <div id="layarTes" class="quiz-box hidden">
+    <div style="display:flex; justify-content:space-between; font-size:13px; color:#64748b; font-weight:bold;">
+      <span id="infoSoal">Soal 1</span>
+      <span id="infoSkor">Benar: 0</span>
     </div>
-    <div class="hg" id="hg">-</div>
-    <div class="rm" id="rm">-</div>
-    <div class="ar" id="ar">-</div>
-    <button class="suara" onclick="suara()">🔊 Dengarkan Suara</button>
+    <p style="margin:12px 0 4px; font-weight:bold;">Apa kosakata Korea untuk gambar ini?</p>
+    <img id="gambarSoal" class="quiz-img" src="" alt="Soal">
+    <div class="opt-grid" id="wadahPilihan"></div>
+    <button class="btn-back" onclick="kembaliBelajar()">⬅️ Kembali ke Hafalan</button>
   </div>
 
-  <div class="nav">
-    <button class="btn btn2" onclick="geser(-1)">◀ Sebelumnya</button>
-    <button class="btn btn1" onclick="geser(1)">Selanjutnya ▶</button>
+  <div id="layarHasil" class="quiz-box hidden">
+    <h2 style="margin-top:0; color:#1e3a8a;">🎉 Tes Bab Selesai!</h2>
+    <p id="teksHasil" style="font-size:18px; font-weight:bold; margin:16px 0;"></p>
+    <button class="btn-tes" onclick="mulaiTes()" style="margin-bottom:10px; position:static;">🔄 Ulangi Tes Bab Ini</button>
+    <button class="btn-back" onclick="kembaliBelajar()" style="width:100%; margin-top:0;">📚 Kembali ke Daftar Kosakata</button>
   </div>
-  <div class="counter" id="info">1 / 1</div>
-</div>
 
-<script>
-  const bankGambar = {
-    bab1: [
-      {img:"gambar/bab1_1.jpg", hg:"안녕하세요", rm:"annyeonghaseyo", ar:"Halo / Apa kabar"},
-      {img:"gambar/bab1_2.jpg", hg:"감사합니다", rm:"gamsahamnida", ar:"Terima kasih"},
-      {img:"gambar/bab1_3.jpg", hg:"죄송합니다", rm:"joesonghamnida", ar:"Mohon maaf"}
-    ],
-    bab2: [
-      {img:"gambar/bab2_1.jpg", hg:"가방", rm:"gabang", ar:"Tas"},
-      {img:"gambar/bab2_2.jpg", hg:"책", rm:"chaek", ar:"Buku"},
-      {img:"gambar/bab2_3.jpg", hg:"시계", rm:"sigye", ar:"Jam"}
-    ],
-    bab3: [
-      {img:"gambar/bab3_1.jpg", hg:"회사", rm:"hoesa", ar:"Perusahaan / Pabrik"},
-      {img:"gambar/bab3_2.jpg", hg:"기숙사", rm:"gisuksa", ar:"Asrama"},
-      {img:"gambar/bab3_3.jpg", hg:"식당", rm:"sikdang", ar:"Restoran / Kantin"}
-    ],
-    bab4: [
-      {img:"gambar/bab4_1.jpg", hg:"일하다", rm:"ilhada", ar:"Bekerja"},
-      {img:"gambar/bab4_2.jpg", hg:"공부하다", rm:"gongbuhada", ar:"Belajar"},
-      {img:"gambar/bab4_3.jpg", hg:"자다", rm:"jada", ar:"Tidur"}
-    ],
-    bab5: [
-      {img:"gambar/bab5_1.jpg", hg:"오늘", rm:"oneul", ar:"Hari ini"},
-      {img:"gambar/bab5_2.jpg", hg:"내일", rm:"naeil", ar:"Besok"},
-      {img:"gambar/bab5_3.jpg", hg:"어제", rm:"eoje", ar:"Kemarin"}
-    ],
-    bab6: [
-      {img:"gambar/bab6_1.jpg", hg:"가족", rm:"gajok", ar:"Keluarga"},
-      {img:"gambar/bab6_2.jpg", hg:"의사", rm:"uisa", ar:"Dokter"},
-      {img:"gambar/bab6_3.jpg", hg:"선생님", rm:"seonsaengnim", ar:"Guru"}
-    ]
-  };
+  <script src="data-eps.js"></script>
+  <script>
+    let soal = [], idx = 0, skor = 0, klik = true;
 
-  let daftar = bankGambar.bab1;
-  let idx = 0;
-
-  function gantiBab() {
-    const b = document.getElementById('pilihBab').value;
-    daftar = bankGambar[b] || [];
-    idx = 0;
-    tampil();
-  }
-
-  function tampil() {
-    if (!daftar.length) return;
-    const item = daftar[idx];
-    document.getElementById('gbr').src = item.img;
-    document.getElementById('hg').innerText = item.hg;
-    document.getElementById('rm').innerText = `(${item.rm})`;
-    document.getElementById('ar').innerText = item.ar;
-    document.getElementById('info').innerText = `${idx + 1} / ${daftar.length}`;
-  }
-
-  function geser(arah) {
-    idx = (idx + arah + daftar.length) % daftar.length;
-    tampil();
-  }
-
-  function suara() {
-    if ('speechSynthesis' in window && daftar.length) {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(daftar[idx].hg);
-      u.lang = 'ko-KR'; u.rate = 0.85;
-      speechSynthesis.speak(u);
+    function muatBab() {
+      const bab = document.getElementById('pilihBab').value;
+      const wadah = document.getElementById('wadahKartu');
+      wadah.innerHTML = '';
+      dataBab[bab].forEach(item => {
+        wadah.innerHTML += `
+          <div class="card">
+            <img src="${item.img}" alt="${item.k}">
+            <div class="korea">${item.k}</div>
+            <div class="indo">${item.i}</div>
+            <button class="btn-audio" onclick="ucapkan('${item.k}')">🔊 Dengar</button>
+          </div>`;
+      });
     }
-  }
 
-  tampil();
-</script>
+    function mulaiTes() {
+      const bab = document.getElementById('pilihBab').value;
+      soal = [...dataBab[bab]].sort(() => Math.random() - 0.5);
+      idx = 0; skor = 0;
+      document.getElementById('layarBelajar').classList.add('hidden');
+      document.getElementById('layarHasil').classList.add('hidden');
+      document.getElementById('layarTes').classList.remove('hidden');
+      tampilSoal();
+    }
+
+    function tampilSoal() {
+      klik = true;
+      const s = soal[idx];
+      const bab = document.getElementById('pilihBab').value;
+      document.getElementById('infoSoal').innerText = `Soal ${idx + 1} / ${soal.length}`;
+      document.getElementById('infoSkor').innerText = `Benar: ${skor}`;
+      document.getElementById('gambarSoal').src = s.img;
+
+      let opsi = [s.k];
+      let lain = dataBab[bab].filter(x => x.k !== s.k).map(x => x.k).sort(() => Math.random() - 0.5);
+      opsi = opsi.concat(lain.slice(0, 3)).sort(() => Math.random() - 0.5);
+
+      const wp = document.getElementById('wadahPilihan');
+      wp.innerHTML = '';
+      opsi.forEach(kata => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn';
+        b.innerText = kata;
+        b.onclick = () => cek(b, kata, s.k);
+        wp.appendChild(b);
+      });
+    }
+
+    function cek(btn, jwb, bnr) {
+      if (!klik) return;
+      klik = false;
+      ucapkan(jwb);
+      if (jwb === bnr) { btn.classList.add('ok'); skor++; }
+      else {
+        btn.classList.add('no');
+        document.querySelectorAll('.opt-btn').forEach(x => { if (x.innerText === bnr) x.classList.add('ok'); });
+      }
+      setTimeout(() => {
+        idx++;
+        if (idx < soal.length) tampilSoal();
+        else {
+          document.getElementById('layarTes').classList.add('hidden');
+          document.getElementById('layarHasil').classList.remove('hidden');
+          document.getElementById('teksHasil').innerText = `Nilai: ${Math.round((skor/soal.length)*100)} (${skor}/${soal.length} Benar)`;
+        }
+      }, 1100);
+    }
+
+    function kembaliBelajar() {
+      document.getElementById('layarTes').classList.add('hidden');
+      document.getElementById('layarHasil').classList.add('hidden');
+      document.getElementById('layarBelajar').classList.remove('hidden');
+    }
+
+    function ucapkan(teks) {
+      if ('speechSynthesis' in window) {
+        const u = new SpeechSynthesisUtterance(teks);
+        u.lang = 'ko-KR'; u.rate = 0.85;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    muatBab();
+  </script>
 </body>
 </html>
