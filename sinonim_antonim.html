@@ -3,171 +3,111 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Biseutmal & Bandaemal EPS-TOPIK</title>
+  <title>Sinonim & Antonim - K-Note EPS</title>
   <style>
-    body { font-family: sans-serif; background: #f1f5f9; margin: 0; padding: 16px; color: #1e293b; }
-    .header { background: #4f46e5; color: white; padding: 16px; border-radius: 12px; margin-bottom: 16px; }
-    .header h2 { margin: 0 0 4px 0; font-size: 19px; }
-    .header p { margin: 0; font-size: 13px; opacity: 0.9; }
-    .btn-back-top { display: inline-block; background: rgba(255,255,255,0.2); color: white; padding: 6px 12px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: bold; margin-bottom: 10px; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
-    .tab-btn { flex: 1; padding: 12px; border: none; border-radius: 10px; font-size: 14px; font-weight: bold; cursor: pointer; background: #e2e8f0; color: #475569; }
-    .tab-btn.active { background: #4f46e5; color: white; }
-    .pair-card { background: white; border-radius: 12px; padding: 14px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; }
-    .word-box { flex: 1; text-align: center; }
-    .hg { font-size: 18px; font-weight: bold; color: #0f172a; }
-    .arti { font-size: 12px; color: #64748b; margin-top: 2px; }
-    .symbol { font-size: 20px; font-weight: bold; color: #4f46e5; padding: 0 10px; }
-    .btn-audio { background: #eef2ff; color: #4f46e5; border: none; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: bold; margin-top: 6px; cursor: pointer; }
-    .btn-tes { width: 100%; padding: 14px; background: #16a34a; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; position: sticky; bottom: 16px; margin-top: 10px; }
-    .quiz-box { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); text-align: center; }
-    .soal-kata { font-size: 32px; font-weight: bold; color: #312e81; margin: 16px 0; padding: 16px; background: #eef2ff; border-radius: 12px; }
-    .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
-    .opt-btn { padding: 14px 8px; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 17px; font-weight: bold; color: #1e293b; cursor: pointer; }
-    .ok { background: #dcfce7 !important; border-color: #16a34a !important; color: #15803d !important; }
-    .no { background: #fee2e2 !important; border-color: #dc2626 !important; color: #b91c1c !important; }
-    .btn-kembali { background: #64748b; color: white; border: none; padding: 10px 16px; border-radius: 8px; font-size: 14px; margin-top: 16px; cursor: pointer; }
-    .hidden { display: none; }
+    body{font-family:sans-serif;background:#f0f4f8;margin:0;padding:16px;display:flex;justify-content:center;color:#1e293b}
+    .box{background:#fff;padding:22px;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.07);width:100%;max-width:420px;box-sizing:border-box}
+    .btn-home{display:inline-block;background:#e2e8f0;color:#334155;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;margin-bottom:14px}
+    h2{text-align:center;color:#0f172a;margin:0 0 4px;font-size:20px}
+    .sub{text-align:center;color:#64748b;font-size:13px;margin-bottom:16px}
+    .tabs{display:flex;gap:8px;margin-bottom:14px}
+    .tab{flex:1;padding:10px;border:none;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;background:#e2e8f0;color:#475569}
+    .tab.aktif{background:#4f46e5;color:#fff}
+    input{width:100%;padding:11px;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;margin-bottom:14px}
+    .item{background:#eef2ff;border:1px solid #c7d2fe;padding:14px;border-radius:12px;margin-bottom:10px}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .kata{text-align:center;flex:1}
+    .hg{font-size:18px;font-weight:800;color:#312e81;display:block}
+    .rm{font-size:11px;color:#64748b;display:block}
+    .ar{font-size:12px;font-weight:700;color:#1e293b;display:block;margin-top:2px}
+    .simbol{font-size:20px;font-weight:800;color:#4f46e5;background:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.08);flex-shrink:0}
+    .spk{background:#dbeafe;color:#1d4ed8;border:none;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:700;cursor:pointer;margin-top:5px}
   </style>
 </head>
 <body>
-  <div class="header">
-    <a href="index.html" class="btn-back-top">⬅️ Kembali ke Menu Utama</a>
-    <h2>🔄 Biseutmal & Bandaemal</h2>
-    <p>Persamaan kata (=) & Lawan kata (↔) standar EPS-TOPIK</p>
+<div class="box">
+  <a href="index.html#beranda" class="btn-home">⬅️ Kembali ke Halaman Beranda</a>
+  <h2>🔄 Sinonim & Antonim</h2>
+  <p class="sub">Persamaan (=) & lawan kata (↔) wajib EPS-TOPIK</p>
+
+  <div class="tabs">
+    <button id="tSin" class="tab aktif" onclick="setMode('sinonim')">= Sinonim (비슷말)</button>
+    <button id="tAnt" class="tab" onclick="setMode('antonim')">↔ Antonim (반대말)</button>
   </div>
-  <div id="layarBelajar">
-    <div class="tabs">
-      <button class="tab-btn active" id="tabSinonim" onclick="gantiTab('sinonim')">비슷말 (Sinonim =)</button>
-      <button class="tab-btn" id="tabAntonim" onclick="gantiTab('antonim')">반대말 (Antonim ↔)</button>
-    </div>
-    <div id="wadahList"></div>
-    <button class="btn-tes" onclick="mulaiTes()">🎯 Mulai Tes Hafalan</button>
-  </div>
-  <div id="layarTes" class="quiz-box hidden">
-    <div style="display:flex; justify-content:space-between; font-size:13px; color:#64748b; font-weight:bold;">
-      <span id="infoSoal">Soal 1 / 12</span>
-      <span id="infoSkor">Benar: 0</span>
-    </div>
-    <p id="instruksiTes" style="margin:12px 0 4px; font-weight:bold; color:#4f46e5;"></p>
-    <div id="kataSoal" class="soal-kata"></div>
-    <div class="opt-grid" id="wadahPilihan"></div>
-    <button class="btn-kembali" onclick="kembaliBelajar()">⬅️ Kembali ke Daftar</button>
-  </div>
-  <div id="layarHasil" class="quiz-box hidden">
-    <h2 style="margin-top:0; color:#312e81;">🎉 Tes Selesai!</h2>
-    <p id="teksHasil" style="font-size:18px; font-weight:bold; margin:16px 0;"></p>
-    <button class="btn-tes" onclick="mulaiTes()" style="margin-bottom:10px; position:static;">🔄 Ulangi Tes</button>
-    <button class="btn-kembali" onclick="kembaliBelajar()" style="width:100%; margin-top:0;">📚 Kembali ke Daftar Kata</button>
-  </div>
-  <script>
-    const dataKata = {
-      sinonim: [
-        { k1: "고향", k2: "출신지", arti: "Kampung halaman / Tempat asal" },
-        { k1: "직업", k2: "일자리", arti: "Pekerjaan" },
-        { k1: "월급", k2: "임금", arti: "Gaji / Upah" },
-        { k1: "휴일", k2: "쉬는 날", arti: "Hari libur" },
-        { k1: "시작하다", k2: "출발하다", arti: "Memulai / Berangkat" },
-        { k1: "끝나다", k2: "마치다", arti: "Selesai / Berakhir" },
-        { k1: "기쁘다", k2: "즐겁다", arti: "Senang / Gembira" },
-        { k1: "슬프다", k2: "우울하다", arti: "Sedih / Murung" },
-        { k1: "깨끗하다", k2: "청결하다", arti: "Bersih" },
-        { k1: "위험하다", k2: "안전하지 않다", arti: "Berbahaya" },
-        { k1: "싸다", k2: "저렴하다", arti: "Murah" },
-        { k1: "보통", k2: "주로", arti: "Biasanya" }
-      ],
-      antonim: [
-        { k1: "크다", k2: "작다", arti: "Besar ↔ Kecil" },
-        { k1: "많다", k2: "적다", arti: "Banyak ↔ Sedikit" },
-        { k1: "길다", k2: "짧다", arti: "Panjang ↔ Pendek" },
-        { k1: "높다", k2: "낮다", arti: "Tinggi ↔ Rendah" },
-        { k1: "무겁다", k2: "가볍다", arti: "Berat ↔ Ringan" },
-        { k1: "덥다", k2: "춥다", arti: "Panas ↔ Dingin (Cuaca)" },
-        { k1: "뜨겁다", k2: "차갑다", arti: "Panas ↔ Dingin (Benda/Air)" },
-        { k1: "빠르다", k2: "느리다", arti: "Cepat ↔ Lambat" },
-        { k1: "쉽다", k2: "어렵다", arti: "Mudah ↔ Sulit" },
-        { k1: "싸다", k2: "비싸다", arti: "Murah ↔ Mahal" },
-        { k1: "켜다", k2: "끄다", arti: "Menyalakan ↔ Mematikan" },
-        { k1: "열다", k2: "닫다", arti: "Membuka ↔ Menutup" }
-      ]
-    };
-    let tabAktif = 'sinonim', soal = [], idx = 0, skor = 0, klik = true;
-    function gantiTab(tipe) {
-      tabAktif = tipe;
-      document.getElementById('tabSinonim').classList.toggle('active', tipe === 'sinonim');
-      document.getElementById('tabAntonim').classList.toggle('active', tipe === 'antonim');
-      muatDaftar();
+
+  <input type="text" id="cari" placeholder="Cari kata Korea atau arti Indonesia..." oninput="render()">
+  <div id="daftar"></div>
+</div>
+
+<script>
+  const dataSA = {
+    sinonim: [
+      {k1:"시작하다", r1:"sijakhada", a1:"Memulai", k2:"개시하다", r2:"gaesihada", a2:"Memulai"},
+      {k1:"끝나다", r1:"kkeutnada", a1:"Selesai", k2:"마치다", r2:"machida", a2:"Menyelesaikan"},
+      {k1:"위험하다", r1:"wiheomhada", a1:"Berbahaya", k2:"안전하지 않다", r2:"anjeonhaji anta", a2:"Tidak aman"},
+      {k1:"월급", r1:"wolgeup", a1:"Gaji bulanan", k2:"임금", r2:"imgeum", a2:"Upah / Gaji"},
+      {k1:"청소하다", r1:"cheongsohada", a1:"Membersihkan", k2:"정리하다", r2:"jeongnihada", a2:"Merapikan"},
+      {k1:"구하다", r1:"guhada", a1:"Mencari / Mendapat", k2:"찾다", r2:"chatda", a2:"Mencari"}
+    ],
+    antonim: [
+      {k1:"크다", r1:"keuda", a1:"Besar", k2:"작다", r2:"jakda", a2:"Kecil"},
+      {k1:"많다", r1:"manta", a1:"Banyak", k2:"적다", r2:"jeokda", a2:"Sedikit"},
+      {k1:"켜다", r1:"kyeoda", a1:"Menyalakan", k2:"끄다", r2:"kkeuda", a2:"Mematikan"},
+      {k1:"열다", r1:"yeolda", a1:"Membuka", k2:"닫다", r2:"datda", a2:"Menutup"},
+      {k1:"안전하다", r1:"anjeonhada", a1:"Aman", k2:"위험하다", r2:"wiheomhada", a2:"Berbahaya"},
+      {k1:"빠르다", r1:"ppareuda", a1:"Cepat", k2:"느리다", r2:"neurida", a2:"Lambat"}
+    ]
+  };
+
+  let mode = 'sinonim';
+
+  function setMode(m) {
+    mode = m;
+    document.getElementById('tSin').classList.toggle('aktif', m === 'sinonim');
+    document.getElementById('tAnt').classList.toggle('aktif', m === 'antonim');
+    render();
+  }
+
+  function suara(t) {
+    if ('speechSynthesis' in window) {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(t);
+      u.lang = 'ko-KR'; u.rate = 0.85;
+      speechSynthesis.speak(u);
     }
-    function muatDaftar() {
-      const wadah = document.getElementById('wadahList');
-      const simbol = tabAktif === 'sinonim' ? '=' : '↔';
-      wadah.innerHTML = '';
-      dataKata[tabAktif].forEach(item => {
-        wadah.innerHTML += `<div class="pair-card"><div class="word-box"><div class="hg">${item.k1}</div><button class="btn-audio" onclick="ucapkan('${item.k1}')">🔊 Dengar</button></div><div><div class="symbol">${simbol}</div><div class="arti" style="text-align:center;">${item.arti}</div></div><div class="word-box"><div class="hg">${item.k2}</div><button class="btn-audio" onclick="ucapkan('${item.k2}')">🔊 Dengar</button></div></div>`;
+  }
+
+  function render() {
+    const q = document.getElementById('cari').value.trim().toLowerCase();
+    const sym = mode === 'sinonim' ? '=' : '↔';
+    const wadah = document.getElementById('daftar');
+    wadah.innerHTML = '';
+
+    dataSA[mode]
+      .filter(x => `${x.k1} ${x.r1} ${x.a1} ${x.k2} ${x.r2} ${x.a2}`.toLowerCase().includes(q))
+      .forEach(x => {
+        wadah.innerHTML += `
+          <div class="item">
+            <div class="row">
+              <div class="kata">
+                <span class="hg">${x.k1}</span>
+                <span class="rm">(${x.r1})</span>
+                <span class="ar">${x.a1}</span>
+                <button class="spk" onclick="suara('${x.k1}')">🔊</button>
+              </div>
+              <div class="simbol">${sym}</div>
+              <div class="kata">
+                <span class="hg">${x.k2}</span>
+                <span class="rm">(${x.r2})</span>
+                <span class="ar">${x.a2}</span>
+                <button class="spk" onclick="suara('${x.k2}')">🔊</button>
+              </div>
+            </div>
+          </div>`;
       });
-    }
-    function mulaiTes() {
-      soal = [...dataKata[tabAktif]].sort(() => Math.random() - 0.5);
-      idx = 0; skor = 0;
-      document.getElementById('layarBelajar').classList.add('hidden');
-      document.getElementById('layarHasil').classList.add('hidden');
-      document.getElementById('layarTes').classList.remove('hidden');
-      document.getElementById('instruksiTes').innerText = tabAktif === 'sinonim' ? 'Pilih 비슷한 말 (Persamaan Kata) yang tepat:' : 'Pilih 반대말 (Lawan Kata) yang tepat:';
-      tampilSoal();
-    }
-    function tampilSoal() {
-      klik = true;
-      const s = soal[idx];
-      document.getElementById('infoSoal').innerText = `Soal ${idx + 1} / ${soal.length}`;
-      document.getElementById('infoSkor').innerText = `Benar: ${skor}`;
-      document.getElementById('kataSoal').innerText = s.k1;
-      ucapkan(s.k1);
-      let opsi = [s.k2];
-      let lain = dataKata[tabAktif].filter(x => x.k2 !== s.k2).map(x => x.k2).sort(() => Math.random() - 0.5);
-      opsi = opsi.concat(lain.slice(0, 3)).sort(() => Math.random() - 0.5);
-      const wp = document.getElementById('wadahPilihan');
-      wp.innerHTML = '';
-      opsi.forEach(kata => {
-        const b = document.createElement('button');
-        b.className = 'opt-btn';
-        b.innerText = kata;
-        b.onclick = () => cek(b, kata, s.k2);
-        wp.appendChild(b);
-      });
-    }
-    function cek(btn, jwb, bnr) {
-      if (!klik) return;
-      klik = false;
-      ucapkan(jwb);
-      if (jwb === bnr) { btn.classList.add('ok'); skor++; }
-      else {
-        btn.classList.add('no');
-        document.querySelectorAll('.opt-btn').forEach(x => { if (x.innerText === bnr) x.classList.add('ok'); });
-      }
-      setTimeout(() => {
-        idx++;
-        if (idx < soal.length) tampilSoal();
-        else {
-          document.getElementById('layarTes').classList.add('hidden');
-          document.getElementById('layarHasil').classList.remove('hidden');
-          document.getElementById('teksHasil').innerText = `Nilai: ${Math.round((skor/soal.length)*100)} (${skor}/${soal.length} Benar)`;
-        }
-      }, 1100);
-    }
-    function kembaliBelajar() {
-      document.getElementById('layarTes').classList.add('hidden');
-      document.getElementById('layarHasil').classList.add('hidden');
-      document.getElementById('layarBelajar').classList.remove('hidden');
-    }
-    function ucapkan(teks) {
-      if ('speechSynthesis' in window) {
-        speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(teks);
-        u.lang = 'ko-KR'; u.rate = 0.85;
-        window.speechSynthesis.speak(u);
-      }
-    }
-    muatDaftar();
-  </script>
+  }
+
+  render();
+</script>
 </body>
 </html>
