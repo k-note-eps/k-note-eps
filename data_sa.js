@@ -2,7 +2,7 @@ const dataSA = {
   sinonim: [
     {k1:"시작하다", r1:"sijakhada", a1:"Memulai", k2:"개시하다", r2:"gaesihada", a2:"Memulai"},
     {k1:"끝나다", r1:"kkeutnada", a1:"Selesai", k2:"마치다", r2:"machida", a2:"Menyelesaikan"},
-    {k1:"월급", r1:"wolgeup", a1:"Gaji bulanan", k2:"임금", r2:"imgeum", a2:"Upah / Gaji"}
+    {k1:"월급", r1:"wolgeup", a1:"Gaji bulanan", k2:"임금", r2:"imgeum", a2:"Upah / Gaji"},
     {k1:"사용하다", r1:"sayonghada", a1:"Menggunakan", k2:"쓰다", r2:"sseuda", a2:"Memakai"},
     {k1:"필요하다", r1:"piryohada", a1:"Membutuhkan", k2:"요구하다", r2:"yoguhada", a2:"Memerlukan"},
     {k1:"중요하다", r1:"jungyohada", a1:"Penting", k2:"소중하다", r2:"sojunghada", a2:"Berharga / Penting"},
@@ -57,7 +57,7 @@ const dataSA = {
   antonim: [
     {k1:"크다", r1:"keuda", a1:"Besar", k2:"작다", r2:"jakda", a2:"Kecil"},
     {k1:"많다", r1:"manta", a1:"Banyak", k2:"적다", r2:"jeokda", a2:"Sedikit"},
-    {k1:"켜다", r1:"kyeoda", a1:"Menyalakan", k2:"끄다", r2:"kkeuda", a2:"Mematikan"}
+    {k1:"켜다", r1:"kyeoda", a1:"Menyalakan", k2:"끄다", r2:"kkeuda", a2:"Mematikan"},
       {k1:"길다", r1:"gilda", a1:"Panjang", k2:"짧다", r2:"jjalda", a2:"Pendek"},
     {k1:"높다", r1:"nopda", a1:"Tinggi", k2:"낮다", r2:"natda", a2:"Rendah"},
     {k1:"두껍다", r1:"dukkeopda", a1:"Tebal", k2:"얇다", r2:"yalda", a2:"Tipis"},
