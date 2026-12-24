@@ -151,7 +151,6 @@ const dataSA = {
     {k1:"가깝다", r1:"gakkapda", a1:"Dekat", k2:"근처 / 지척에 있는 / 이웃하여", r2:"geuncheo / jicheoge inneun / iuthayeo", a2:"Dekat / Bertetangga"},
     {k1:"같다", r1:"gatda", a1:"Sama", k2:"동일하다", r2:"dongilhada", a2:"Sama / Identik"},
     {k1:"개강", r1:"gaegang", a1:"Mulai kuliah/kelas", k2:"강의를 시작하다", r2:"ganguireul sijakhada", a2:"Memulai kelas"},
-
   ],
   antonim: [
     {k1:"크다", r1:"keuda", a1:"Besar", k2:"작다", r2:"jakda", a2:"Kecil"},
@@ -304,6 +303,5 @@ const dataSA = {
     {k1:"같이", r1:"gachi", a1:"Bersama", k2:"혼자", r2:"honja", a2:"Sendiri"},
     {k1:"개업", r1:"gaeeop", a1:"Buka toko/usaha", k2:"폐업", r2:"pyeeop", a2:"Tutup toko (Bangkrut)"},
     {k1:"구입하다", r1:"guiphada", a1:"Membeli", k2:"판매하다", r2:"panmaehada", a2:"Menjual"},
-
   ]
 };
