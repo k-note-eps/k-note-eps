@@ -266,6 +266,348 @@ const dataSA = {
     {k1:"구입하다", r1:"guiphada", a1:"Membeli", k2:"판매하다", r2:"panmaehada", a2:"Menjual"}
   ],
 
-  berkaitan: []
+    berkaitan: [
+    {
+      tema: "받다 (batda) - Menerima / Mendapat",
+      kata: [
+        {h:"결과를 받다", r:"gyeolgwareul batda", a:"Mendapat hasil"},
+        {h:"교육을 받다", r:"gyoyugeul batda", a:"Menerima pelatihan"},
+        {h:"상담을 받다", r:"sangdameul batda", a:"Berkonsultasi"},
+        {h:"손님을 받다", r:"sonnimeul batda", a:"Menerima tamu"},
+        {h:"안내를 받다", r:"annaereul batda", a:"Menerima informasi"},
+        {h:"공을 받다", r:"gongeul batda", a:"Menerima bola"}
+      ]
+    },
+    {
+      tema: "잡다 (japda) - Memegang / Menangkap / Meraih",
+      kata: [
+        {h:"공을 잡다", r:"gongeul japda", a:"Memegang bola"},
+        {h:"버스를 잡다", r:"beoseureul japda", a:"Menghentikan / Menyetop bus"},
+        {h:"경찰에 잡히다", r:"gyeongchare japhida", a:"Ditangkap polisi"},
+        {h:"벌레를 잡다", r:"beollereul japda", a:"Menangkap ulat"},
+        {h:"자리를 잡다", r:"jarireul japda", a:"Memegang jabatan / Menetap"},
+        {h:"모습을 잡다", r:"moseubeul japda", a:"Mengambil gambar"},
+        {h:"기회를 잡다", r:"gihoereul japda", a:"Mengambil kesempatan / peluang"},
+        {h:"단점을 잡다", r:"danjeomeul japda", a:"Mengetahui titik lemah"},
+        {h:"수평을 잡다", r:"supyeongeul japda", a:"Menentukan arah / Keseimbangan"},
+        {h:"날짜를 잡다", r:"naljjareul japda", a:"Menentukan tanggal"},
+        {h:"탈을 잡다", r:"tareul japda", a:"Mencari-cari kesalahan"},
+        {h:"메가폰을 잡다", r:"megaponeul japda", a:"Menyutradarai film"}
+      ]
+    },
+    {
+      tema: "짓다 (jitda) - Membangun / Meracik / Membuat",
+      kata: [
+        {h:"약을 짓다", r:"yageul jitda", a:"Meracik obat"},
+        {h:"글을 짓다", r:"geureul jitda", a:"Membuat artikel / tulisan"},
+        {h:"밥을 짓다", r:"babeul jitda", a:"Menanak nasi"},
+        {h:"집을 짓다", r:"jibeul jitda", a:"Membangun rumah"},
+        {h:"미소를 짓다", r:"misoreul jitda", a:"Tersenyum"},
+        {h:"누각을 짓다", r:"nugageul jitda", a:"Menghayal"},
+        {h:"웃음을 짓다", r:"useumeul jitda", a:"Gelak tawa"},
+        {h:"밭농사 / 논농사를 짓다", r:"batnongsa / nonnongsareul jitda", a:"Berladang / Bertani"},
+        {h:"죄를 짓다", r:"joereul jitda", a:"Membuat dosa"},
+        {h:"이름을 짓다", r:"ireumeul jitda", a:"Membuat nama"},
+        {h:"표정을 짓다", r:"pyojeongeul jitda", a:"Menunjukkan ekspresi"}
+      ]
+    },
+    {
+      tema: "먹다 (meokda) - Makan / Minum / Menelan / Termakan usia",
+      kata: [
+        {h:"나이를 먹다", r:"naireul meokda", a:"Bertambah usia"},
+        {h:"놀고먹다", r:"nolgomeokda", a:"Menganggur"},
+        {h:"돈을 먹다", r:"doneul meokda", a:"Menerima uang suap"},
+        {h:"마음을 먹다", r:"maeumeul meokda", a:"Memantapkan hati"},
+        {h:"물을 먹다", r:"mureul meokda", a:"Gagal ujian / Kesulitan"},
+        {h:"국수를 먹다", r:"guksureul meokda", a:"Menghadiri perjamuan pernikahan"},
+        {h:"욕을 먹다", r:"yogeul meokda", a:"Mencaci / Dimaki"},
+        {h:"귀가 먹다", r:"gwiga meokda", a:"Menjadi tuli"},
+        {h:"한 대를 먹다", r:"han daereul meokda", a:"Dipukul"},
+        {h:"맛을 먹다", r:"maseul meokda", a:"Menikmati"}
+      ]
+    },
+    {
+      tema: "치다 (chida) - Menjalani / Memainkan / Memukul",
+      kata: [
+        {h:"농약을 치다", r:"nongyageul chida", a:"Menyemprot pestisida"},
+        {h:"시험을 치다", r:"siheomeul chida", a:"Menjalani ujian"},
+        {h:"주먹을 치다", r:"jumeogeul chida", a:"Memukul"},
+        {h:"피아노를 치다", r:"pianoreul chida", a:"Bermain piano"},
+        {h:"등을 치다", r:"deungeul chida", a:"Menusuk dari belakang"},
+        {h:"무릎을 치다", r:"mureupeul chida", a:"Memukul lutut"},
+        {h:"둘째로 치다", r:"duljjaero chida", a:"Tidak penting / Nomor dua"},
+        {h:"가슴을 치다", r:"gaseumeul chida", a:"Menyesal / Merasa terpukul"},
+        {h:"떡을 치다", r:"tteogeul chida", a:"Cukup"},
+        {h:"벌이 꿀을 치다", r:"beori kkureul chida", a:"Lebah penghasil madu"},
+        {h:"헤엄을 치다", r:"heeomeul chida", a:"Berenang"},
+        {h:"칼을 치다", r:"kareul chida", a:"Menempa pedang"},
+        {h:"점을 치다", r:"jeomeul chida", a:"Meramal nasib"},
+        {h:"벼락을 치다", r:"byeorageul chida", a:"Tersambar petir"}
+      ]
+    },
+    {
+      tema: "보다 (boda) - Melihat / Mencoba / Membaca / Menemui",
+      kata: [
+        {h:"눈치를 보다", r:"nunchireul boda", a:"Mengamati perasaan / suasana"},
+        {h:"면접을 보다", r:"myeonjeobeul boda", a:"Interview / Wawancara"},
+        {h:"시험을 보다", r:"siheomeul boda", a:"Mengikuti ujian"},
+        {h:"장을 보다", r:"jangeul boda", a:"Berbelanja"},
+        {h:"책을 보다", r:"chaegeul boda", a:"Membaca buku"},
+        {h:"피를 보다", r:"pireul boda", a:"Menumpahkan darah"},
+        {h:"손을 보다", r:"soneul boda", a:"Memarahi / Memperbaiki"},
+        {h:"바닥을 보다", r:"badageul boda", a:"Sampai habis / Tidak bersisa"},
+        {h:"바라보다", r:"baraboda", a:"Menatap / Memandang"}
+      ]
+    },
+    {
+      tema: "맞다 (matda) - Sesuai / Cocok / Benar / Terkena",
+      kata: [
+        {h:"답이 맞다", r:"dabi matda", a:"Jawaban sesuai / Solusi"},
+        {h:"주사를 맞다", r:"jusareul matda", a:"Disuntik"},
+        {h:"성격이 맞다", r:"seonggyeogi matda", a:"Karakter / watak cocok"},
+        {h:"입맛에 맞다", r:"immase matda", a:"Sesuai selera"},
+        {h:"발이 맞다", r:"bari matda", a:"Sesuai / Tujuan yang sama"},
+        {h:"배가 맞다", r:"baega matda", a:"Tujuan yang sama / Sepakat"},
+        {h:"눈이 맞다", r:"nuni matda", a:"Saling mengerti / Saling suka"},
+        {h:"뜻이 맞다", r:"tteusi matda", a:"Cocok / Sependapat"},
+        {h:"칼을 맞다", r:"kareul matda", a:"Tertusuk"},
+        {h:"가서 맞다", r:"gaseo matda", a:"Menjemput"},
+        {h:"풍을 맞다", r:"pungeul matda", a:"Terkena stroke"},
+        {h:"비를 맞다", r:"bireul matda", a:"Terkena hujan"},
+        {h:"매를 맞다", r:"maereul matda", a:"Dicambuk / Dipukul"},
+        {h:"도둑을 맞다", r:"dodugeul matda", a:"Kemalingan / Kecurian"}
+      ]
+    },
+          {
+      tema: "듣다 (deutda) - Mendengar / Mengikuti / Menyimak",
+      kata: [
+        {h:"덕담을 듣다", r:"deokdameul deutda", a:"Mendengarkan ucapan doa"},
+        {h:"노래를 듣다", r:"noraereul deutda", a:"Mendengar lagu"},
+        {h:"수업을 듣다", r:"sueobeul deutda", a:"Menerima pembelajaran"},
+        {h:"과목을 듣다", r:"gwamogeul deutda", a:"Mengikuti mata pelajaran"},
+        {h:"강의를 듣다", r:"ganguireul deutda", a:"Mengikuti kuliah"},
+        {h:"설교를 듣다", r:"seolgyoreul deutda", a:"Mendengarkan khotbah"}
+      ]
+    },
+    {
+      tema: "따다 / 뜯다 (ttada / tteutda) - Meraih / Memetik / Membuka",
+      kata: [
+        {h:"돈을 따다", r:"doneul ttada", a:"Mendapatkan uang"},
+        {h:"사과를 따다", r:"sagwareul ttada", a:"Memetik apel"},
+        {h:"술을 따다", r:"sureul ttada", a:"Menuangkan alkohol"},
+        {h:"자격증을 따다", r:"jagyeokjjeungeul ttada", a:"Mendapatkan sertifikat"},
+        {h:"간판을 따다", r:"ganpaneul ttada", a:"Meraih gelar"},
+        {h:"시치미를 떼다", r:"sichimireul tteda", a:"Berpura-pura tidak tahu"},
+        {h:"별을 따다", r:"byeoreul ttada", a:"Mendapatkan hasil / Meraih bintang"},
+        {h:"쓰레기를 줍다", r:"sseuregireul jupda", a:"Memungut sampah"},
+        {h:"병을 따다", r:"byeongeul ttada", a:"Membuka tutup botol"},
+        {h:"의미를 따다", r:"uimireul ttada", a:"Mengutip makna"},
+        {h:"이름을 따다", r:"ireumeul ttada", a:"Meminjam / Mengambil nama"},
+        {h:"뜻을 따다", r:"tteuseul ttada", a:"Memetik makna"},
+        {h:"깡통을 따다", r:"kkangtongeul ttada", a:"Membuka kaleng"},
+        {h:"천 원을 따다", r:"cheon woneul ttada", a:"Mendapatkan uang"},
+        {h:"상금을 따다", r:"sanggeumeul ttada", a:"Mendapatkan hadiah uang"},
+        {h:"구절을 따다", r:"gujeoreul ttada", a:"Mengutip ayat / kalimat"}
+      ]
+    },
+    {
+      tema: "내다 (naeda) - Membayar / Mengeluarkan / Menyelesaikan",
+      kata: [
+        {h:"등록금을 내다", r:"deungnokgeumeul naeda", a:"Membayar uang pendaftaran / kuliah"},
+        {h:"한턱내다", r:"hanteongnaeda", a:"Mentraktir"},
+        {h:"보험료를 내다", r:"boheomnyoreul naeda", a:"Membayar asuransi"},
+        {h:"서류를 내다", r:"seoryureul naeda", a:"Menyerahkan dokumen"},
+        {h:"화를 내다", r:"hwareul naeda", a:"Marah"},
+        {h:"휴가를 내다", r:"hyugareul naeda", a:"Mengajukan / Menjalani liburan"},
+        {h:"혼내다", r:"honnaeda", a:"Memarahi"},
+        {h:"잘라내다", r:"jallanaeda", a:"Memotong / Menorehkan"},
+        {h:"흉내 내다", r:"hyungnae naeda", a:"Menirukan"},
+        {h:"찍어 내다", r:"jjigeo naeda", a:"Mencetak / Menuangkan"},
+        {h:"닦아 내다", r:"dakka naeda", a:"Membersihkan / Mengelap"}
+      ]
+    },
+    {
+      tema: "깎다 (kkakda) - Memotong / Mengurangi / Mengupas / Mengukir",
+      kata: [
+        {h:"머리를 깎다", r:"meorireul kkakda", a:"Memotong rambut"},
+        {h:"체면을 깎다", r:"chemyeoneul kkakda", a:"Merusak nama baik / harga diri"},
+        {h:"위신을 깎다", r:"wisineul kkakda", a:"Menghancurkan harkat martabat"},
+        {h:"연필을 깎다", r:"yeonpireul kkakda", a:"Meraut / Meruncingkan pensil"},
+        {h:"뼈를 깎다", r:"ppyeoreul kkakda", a:"Menyakitkan / Berusaha keras"},
+        {h:"물건값을 깎다", r:"mulgeongapseul kkakda", a:"Mengurangi / Menawar harga"},
+        {h:"사과를 깎다", r:"sagwareul kkakda", a:"Mengupas apel"},
+        {h:"기계로 깎다", r:"gigyero kkakda", a:"Memotong menggunakan mesin"},
+        {h:"털을 깎다", r:"teoreul kkakda", a:"Memotong bulu / rambut"},
+        {h:"돌을 깎다", r:"doreul kkakda", a:"Mengukir / Memahat batu"},
+        {h:"손톱을 깎다", r:"sontobeul kkakda", a:"Memotong kuku"},
+        {h:"가격을 깎다", r:"gagyeogeul kkakda", a:"Menawar / Memotong harga"}
+      ]
+    },
+    {
+      tema: "열다 (yeolda) - Membuka / Memulai / Mengadakan",
+      kata: [
+        {h:"문 / 창문 / 서랍을 열다", r:"mun / changmun / seorabeul yeolda", a:"Membuka pintu / jendela / laci"},
+        {h:"마음을 열다", r:"maeumeul yeolda", a:"Membuka hati"},
+        {h:"가슴을 열다", r:"gaseumeul yeolda", a:"Membuka hati"},
+        {h:"파티를 열다", r:"patireul yeolda", a:"Mengadakan pesta"},
+        {h:"회의를 열다", r:"hoeuireul yeolda", a:"Memulai rapat"},
+        {h:"행사를 열다", r:"haengsareul yeolda", a:"Mengadakan acara"},
+        {h:"축제를 열다", r:"chukjereul yeolda", a:"Mengadakan festival"},
+        {h:"늦게 열다", r:"neutge yeolda", a:"Buka sampai larut"},
+        {h:"일찍 열다", r:"iljjik yeolda", a:"Buka lebih awal"}
+      ]
+    },
+    {
+      tema: "붓다 (butda) - Bengkak / Menuangkan / Menyimpan / Menyeduh",
+      kata: [
+        {h:"발목이 붓다", r:"balmogi butda", a:"Pergelangan kaki bengkak"},
+        {h:"눈이 붓다", r:"nuni butda", a:"Mata bengkak"},
+        {h:"술을 붓다", r:"sureul butda", a:"Menuangkan alkohol"},
+        {h:"가루를 붓다", r:"garureul butda", a:"Menuangkan bubuk / cairan"},
+        {h:"냄비에 붓다", r:"naembie butda", a:"Menuangkan ke panci"},
+        {h:"은행에 붓다", r:"eunhaenge butda", a:"Menitipkan / Menyimpan uang di bank"},
+        {h:"간이 붓다", r:"gani butda", a:"Terlalu berani / Nekat"},
+        {h:"불이 붙다", r:"buri butda", a:"Api menyala / Marah"},
+        {h:"기름을 붓다", r:"gireumeul butda", a:"Menghasut / Memperkeruh"},
+        {h:"커피를 붓다", r:"keopireul butda", a:"Menyeduh / Menuangkan kopi"},
+        {h:"종기가 탱탱 붓다", r:"jonggiga taengtaeng butda", a:"Bisul membengkak"}
+      ]
+    },
+          {
+      tema: "타다 (tada) - Naik / Terbakar / Menerima / Mencampur",
+      kata: [
+        {h:"보험금을 타다", r:"boheomgeumeul tada", a:"Menerima klaim asuransi"},
+        {h:"썸 타다", r:"sseom tada", a:"PDKT"},
+        {h:"스키를 타다", r:"seukireul tada", a:"Naik ski"},
+        {h:"월급을 타다", r:"wolgeubeul tada", a:"Menerima gaji"},
+        {h:"장작이 타다", r:"jangjagi tada", a:"Kayu terbakar"},
+        {h:"줄을 타다", r:"jureul tada", a:"Firasat / Bergantung pada jalur"},
+        {h:"햇볕에 타다", r:"haetbyeote tada", a:"Terbakar sinar matahari"},
+        {h:"밥이 타다", r:"babi tada", a:"Nasi hangus"},
+        {h:"입이 타다", r:"ibi tada", a:"Bibir kering / Sangat haus"},
+        {h:"속이 타다", r:"sogi tada", a:"Tidak enak hati / Cemas"},
+        {h:"가슴이 타다", r:"gaseumi tada", a:"Khawatir / Gelisah"},
+        {h:"봄을 타다 / 애가 타다", r:"bomeul tada / aega tada", a:"Gelisah / Gundah gulana"},
+        {h:"전파를 타다", r:"jeonpareul tada", a:"Menyiarkan / Mengudara"},
+        {h:"부끄럼을 타다", r:"bukkeureomeul tada", a:"Merasa malu"},
+        {h:"커피를 타다", r:"keopireul tada", a:"Membuat / Menyeduh kopi"}
+      ]
+    },
+    {
+      tema: "감다 (gamda) - Memejamkan mata / Mengikat / Keramas / Mandi",
+      kata: [
+        {h:"붕대를 감다", r:"bungdaereul gamda", a:"Memperban / Membalut"},
+        {h:"눈을 감다", r:"nuneul gamda", a:"Memejamkan mata / Mengedip"},
+        {h:"머리를 감다", r:"meorireul gamda", a:"Keramas / Mengikat rambut"},
+        {h:"끈으로 감다", r:"kkeuneuro gamda", a:"Mengikat dengan tali"},
+        {h:"샴푸로 감다", r:"syampuro gamda", a:"Keramas dengan sampo"},
+        {h:"미역 감다", r:"miyeok gamda", a:"Mandi / Berenang"}
+      ]
+    },
+    {
+      tema: "달다 (dalda) - Manis / Selera makan / Mengaitkan / Memasang",
+      kata: [
+        {h:"사과가 달다", r:"sagwaga dalda", a:"Apel manis"},
+        {h:"밥이 달다", r:"babi dalda", a:"Selera makan / Nasi terasa enak"},
+        {h:"끈을 달다", r:"kkeuneul dalda", a:"Memasang / Mengaitkan tali"},
+        {h:"약이 달다", r:"yagi dalda", a:"Selera makan"},
+        {h:"달게 먹다", r:"dalge meokda", a:"Makan dengan lahap / nafsu makan"},
+        {h:"몸이 달다", r:"momi dalda", a:"Tergesa-gesa / Tidak sabar"},
+        {h:"입이 달다", r:"ibi dalda", a:"Nafsu makan / Enak di mulut"},
+        {h:"발을 달다", r:"bareul dalda", a:"Melanjutkan pembinaan"},
+        {h:"뒤를 달다", r:"dwireul dalda", a:"Melanjutkan pembicaraan"},
+        {h:"꼬리표를 달다", r:"kkoripyoreul dalda", a:"Menyematkan tanda pengenal / label"}
+      ]
+    },
+    {
+      tema: "죽다 (jukda) - Mati / Padam / Lenyap / Reda",
+      kata: [
+        {h:"사람이 죽다", r:"sarami jukda", a:"Meninggal"},
+        {h:"연탄불이 죽다", r:"yeontanburi jukda", a:"Api briket / lampu padam"},
+        {h:"풀이 죽다", r:"puri jukda", a:"Reda / Layu / Lesu"}
+      ]
+    },
+    {
+      tema: "찾다 (chatda) - Mencari / Menelusuri / Menarik uang / Mengunjungi",
+      kata: [
+        {h:"사전을 찾다", r:"sajeoneul chatda", a:"Mencari di kamus / Menelusuri"},
+        {h:"집을 찾다", r:"jibeul chatda", a:"Mencari rumah / alamat"},
+        {h:"제주를 찾다", r:"jejureul chatda", a:"Pergi / Berkunjung ke Jeju"},
+        {h:"돈을 찾다 / 예금을 찾다", r:"doneul chatda / yegeumeul chatda", a:"Mengambil / Menarik uang"},
+        {h:"자신감을 찾다", r:"jasingameul chatda", a:"Mendapatkan kepercayaan diri"},
+        {h:"생기를 찾다", r:"saenggireul chatda", a:"Pulih / Segar kembali"},
+        {h:"의사를 찾다", r:"uisareul chatda", a:"Meminta pertolongan dokter"},
+        {h:"의리 / 체면을 찾다", r:"uiri / chemyeoneul chatda", a:"Mencari muka / Menjaga harga diri"},
+        {h:"바다를 찾다", r:"badareul chatda", a:"Mengunjungi laut / pantai"}
+      ]
+    },
+    {
+      tema: "주다 (juda) - Memberi / Menyerahkan / Memberikan",
+      kata: [
+        {h:"선물을 주다", r:"seonmureul juda", a:"Memberikan hadiah"},
+        {h:"초대를 주다", r:"chodaereul juda", a:"Memberikan undangan"},
+        {h:"피해를 주다", r:"pihaereul juda", a:"Merugikan / Memberi kerugian"},
+        {h:"불이익을 주다", r:"buriigeul juda", a:"Merugikan"}
+      ]
+    },
+    {
+      tema: "닦다 & 뽑다 (dakda & ppopda) - Menggosok / Membersihkan / Mencabut / Merekrut",
+      kata: [
+        {h:"이를 닦다", r:"ireul dakda", a:"Menggosok gigi"},
+        {h:"탁자를 닦다", r:"takjareul dakda", a:"Mengelap meja"},
+        {h:"방을 닦다", r:"bangeul dakda", a:"Membersihkan kamar"},
+        {h:"잡초를 뽑다", r:"japchoreul ppopda", a:"Mencabut rumput liar"},
+        {h:"못을 뽑다", r:"moseul ppopda", a:"Mencabut paku"},
+        {h:"사원을 뽑다", r:"sawoneul ppopda", a:"Merekrut karyawan"},
+        {h:"플러그를 뽑다", r:"peulleogeureul ppopda", a:"Mencabut colokan"},
+        {h:"사람을 뽑다", r:"sarameul ppopda", a:"Merekrut orang"},
+        {h:"흰머리를 뽑다", r:"huinmeorireul ppopda", a:"Mencabut uban"},
+        {h:"짐을 뽑다", r:"jimeul ppopda", a:"Mengambil barang"}
+      ]
+    },
+    {
+      tema: "끊다 (kkeunta) - Memotong / Menggunting / Memutuskan / Menghentikan",
+      kata: [
+        {h:"전화를 끊다", r:"jeonhwareul kkeunta", a:"Mematikan telepon"},
+        {h:"테이프 / 실 / 그물을 끊다", r:"teipeu / sil / geumureul kkeunta", a:"Menggunting lakban / benang / jaring"},
+        {h:"흐름을 끊다", r:"heureumeul kkeunta", a:"Menghentikan / Memutuskan aliran"},
+        {h:"술 / 식수 / 커피 / 약을 끊다", r:"sul / siksu / keopi / yageul kkeunta", a:"Berhenti minum alkohol / kopi / obat"},
+        {h:"연락을 끊다", r:"yeollageul kkeunta", a:"Memutus hubungan / kontak"},
+        {h:"악연 / 인연 / 소식을 끊다", r:"agyeon / inyeon / sosigeul kkeunta", a:"Memutuskan hubungan / kabar"},
+        {h:"분유 / 지원 / 납품을 끊다", r:"bunyu / jiwon / nappumeul kkeunta", a:"Menghentikan susu / dukungan / suplai barang"},
+        {h:"가스를 끊다", r:"gaseureul kkeunta", a:"Menyetop penyuplaian gas"},
+        {h:"다리를 끊다", r:"darireul kkeunta", a:"Memutus / Menutup jalan"}
+      ]
+    },
+    {
+      tema: "깨다 (kkaeda) - Bangun / Menyadarkan / Sadar / Memecahkan",
+      kata: [
+        {h:"화병을 깨다", r:"hwabyeongeul kkaeda", a:"Memecahkan pot bunga"},
+        {h:"술이 깨다", r:"suri kkaeda", a:"Tersadar dari mabuk"},
+        {h:"잠이 깨다", r:"jami kkaeda", a:"Terbangun dari tidur"},
+        {h:"확 깨다", r:"hwak kkaeda", a:"Tersadar sepenuhnya / Segar"},
+        {h:"머리가 깨다", r:"meoriga kkaeda", a:"Berpikir terbuka / ke depan"},
+        {h:"꿈을 깨다", r:"kkumeul kkaeda", a:"Terbangun dari mimpi"},
+        {h:"졸음을 깨다", r:"joreumeul kkaeda", a:"Menghilangkan kantuk"},
+        {h:"산통을 깨다", r:"santongeul kkaeda", a:"Ikut campur dan merusak suasana"},
+        {h:"쪽박을 깨다", r:"jjokbageul kkaeda", a:"Celaka / Bangkrut"}
+      ]
+    },
+    {
+      tema: "입다 / 입히다 (ipda / iphida) - Memakai / Tertimpa / Terkena / Mendapat",
+      kata: [
+        {h:"화상을 입다", r:"hwasangeul ipda", a:"Mengalami luka bakar"},
+        {h:"남방을 입다", r:"nambangeul ipda", a:"Memakai kemeja"},
+        {h:"찰과상을 입다", r:"chalgwasangeul ipda", a:"Mengalami luka gores / cakar"},
+        {h:"피해를 입다", r:"pihaereul ipda", a:"Mengalami kerugian / Merugi"},
+        {h:"동상을 입다", r:"dongsangeul ipda", a:"Terkena radang dingin (frostbite)"},
+        {h:"도움을 입다", r:"doumeul ipda", a:"Menerima bantuan"},
+        {h:"혜택을 입다", r:"hyetaegeul ipda", a:"Mendapat manfaat / keuntungan"},
+        {h:"은혜를 입다", r:"eunhyereul ipda", a:"Menerima kebaikan / budi"},
+        {h:"상처 / 손해를 입다", r:"sangcheo / sonhaereul ipda", a:"Terluka (perasaan) / Merugi"}
+      ]
+    }
+  ]
+
 };
 
