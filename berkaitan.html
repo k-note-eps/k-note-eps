@@ -70,7 +70,7 @@ input{width:100%;padding:11px;box-sizing:border-box;border:1px solid #cbd5e1;bor
 </div>
 <script src="data_sa.js"></script>
 <script>
-let batas=20, soalList=[], idxSoal=0, skor=0, salahList=[], kataAktif='';
+let batas=20, partAktif=0, ukuranPart=20, soalList=[], idxSoal=0, skor=0, salahList=[], kataAktif='';
 function resetRender(){batas=20;render()}
 function muatLagi(){batas+=20;render()}
 function suara(t){if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}}
@@ -90,6 +90,11 @@ function render(){
   wadah.innerHTML=tampil.map(x=>`<div class="item"><div class="tema-jdl">📌 ${x.tema}</div><div class="grid-rel">${x.kata.map(k=>`<div class="chip"><span class="hg">${k.h}</span><span class="rm">(${k.r})</span><span class="ar">${k.a}</span><button class="spk" onclick="suara('${k.h}')">🔊</button></div>`).join('')}</div></div>`).join('');
   document.getElementById('btnMore').classList.toggle('hide',tampil.length>=hasil.length);
 }
+function ambilKolam(){
+  let kolam=[];
+  dataSA.berkaitan.forEach(t=>t.kata.forEach(k=>kolam.push({tema:t.tema,h:k.h,r:k.r,a:k.a})));
+  return kolam;
+}
 function acak(arr){return arr.slice().sort(()=>Math.random()-0.5)}
 function mulaiTes(){
   if(typeof dataSA==='undefined'||!dataSA.berkaitan)return;
@@ -97,22 +102,37 @@ function mulaiTes(){
   document.getElementById('tTes').classList.add('aktif');
   document.getElementById('viewDaftar').classList.add('hide');
   document.getElementById('viewTes').classList.remove('hide');
-  document.getElementById('tesPlay').classList.remove('hide');
+  document.getElementById('tesPlay').classList.add('hide');
   document.getElementById('tesResult').classList.add('hide');
-  let kolam=[];
-  dataSA.berkaitan.forEach(t=>t.kata.forEach(k=>kolam.push({tema:t.tema,h:k.h,r:k.r,a:k.a})));
-  soalList=acak(kolam).map(item=>{
+  const kolam=ambilKolam(), jmlPart=Math.ceil(kolam.length/ukuranPart);
+  let menu=document.getElementById('menuPartRel');
+  if(!menu){menu=document.createElement('div');menu.id='menuPartRel';menu.style.cssText='background:#fffbeb;border:1px solid #fde68a;padding:16px;border-radius:12px;text-align:center';document.getElementById('viewTes').prepend(menu);}
+  menu.classList.remove('hide');
+  menu.innerHTML=`<h3 style="margin:0 0 6px;color:#92400e;font-size:16px">📝 Pilih Part Tes Kata Berkaitan</h3>
+    <p style="margin:0 0 12px;font-size:12px;color:#78350f">${ukuranPart} soal per part (Total ${kolam.length} kosakata)</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${Array.from({length:jmlPart},(_,i)=>{
+      const awal=i*ukuranPart+1, akhir=Math.min((i+1)*ukuranPart,kolam.length);
+      return `<button class="btn-start" style="padding:10px;font-size:13px" onclick="mulaiPartRel(${i})">🎯 Part ${i+1}<br><small style="font-weight:400;font-size:11px">No. ${awal}–${akhir}</small></button>`;
+    }).join('')}</div>`;
+}
+function mulaiPartRel(p){
+  partAktif=p;
+  const kolam=ambilKolam(), potongan=kolam.slice(p*ukuranPart,(p+1)*ukuranPart);
+  soalList=acak(potongan).map(item=>{
     const salahArti=acak(kolam.filter(k=>k.a.toLowerCase()!==item.a.toLowerCase())).slice(0,3).map(k=>k.a);
     return {tanya:item,jawab:item.a,pilihan:acak([item.a,...salahArti])};
   });
   idxSoal=0; skor=0; salahList=[];
+  document.getElementById('menuPartRel').classList.add('hide');
+  document.getElementById('tesResult').classList.add('hide');
+  document.getElementById('tesPlay').classList.remove('hide');
   tampilSoal();
 }
 function tampilSoal(){
   const s=soalList[idxSoal];
   kataAktif=s.tanya.h;
-  document.getElementById('qNo').innerText=`Soal ${idxSoal+1} / ${soalList.length}`;
-  document.getElementById('qSkor').innerHTML=`Benar: ${skor} <button onclick="tampilHasil()" style="margin-left:6px;background:#fee2e2;color:#b91c1c;border:none;border-radius:6px;padding:3px 7px;font-size:11px;font-weight:700;cursor:pointer">⏹️ Selesai</button>`;
+  document.getElementById('qNo').innerText=`Part ${partAktif+1} • Soal ${idxSoal+1}/${soalList.length}`;
+  document.getElementById('qSkor').innerHTML=`Benar: ${skor} <button onclick="mulaiTes()" style="margin-left:6px;background:#e2e8f0;color:#334155;border:none;border-radius:6px;padding:3px 7px;font-size:11px;font-weight:700;cursor:pointer">📋 Pilih Part</button>`;
   document.querySelector('.q-badge').innerText='Pilih Arti Bahasa Indonesia';
   document.getElementById('qWord').innerText=s.tanya.h;
   document.getElementById('qHint').innerText=`(${s.tanya.r})`;
@@ -132,18 +152,19 @@ function cekJawaban(idx,btn){
   setTimeout(()=>{idxSoal++;if(idxSoal<soalList.length)tampilSoal();else tampilHasil();},1100);
 }
 function tampilHasil(){
-  const dijawab=idxSoal===0?1:idxSoal;
-  const nilai=Math.round((skor/dijawab)*100);
+  const nilai=Math.round((skor/soalList.length)*100), totalPart=Math.ceil(ambilKolam().length/ukuranPart);
   document.getElementById('tesPlay').classList.add('hide');
   document.getElementById('tesResult').classList.remove('hide');
   document.getElementById('resScore').innerText=`${nilai} / 100`;
-  document.getElementById('resDesc').innerText=`Kamu menjawab benar ${skor} dari ${idxSoal} soal yang dikerjakan (Total ${soalList.length} kata).`;
+  document.getElementById('resDesc').innerText=`Part ${partAktif+1}: Benar ${skor} dari ${soalList.length} soal.`;
+  let tombol=(partAktif+1<totalPart)?`<button class="btn-start" style="margin-bottom:8px" onclick="mulaiPartRel(${partAktif+1})">➡️ Lanjut Part ${partAktif+2}</button>`:'';
+  tombol+=`<button class="btn-start" style="background:#64748b;margin-bottom:8px" onclick="mulaiPartRel(${partAktif})">🔄 Ulangi Part ${partAktif+1}</button><button class="btn-start" style="background:#e2e8f0;color:#334155" onclick="mulaiTes()">📋 Daftar Semua Part</button>`;
   const wl=document.getElementById('wrongList');
-  if(salahList.length===0) wl.innerHTML='<div style="color:#16a34a;font-weight:700;font-size:13px">🌟 Luar biasa! Semua jawaban benar!</div>';
-  else wl.innerHTML='<div style="font-size:12px;font-weight:700;color:#475569;text-align:left">Perlu diingat kembali:</div>'+salahList.map(x=>`<div class="wrong-item"><b>${x.tanya.h}</b> (${x.tanya.r}) = <b>${x.jawab}</b> <small>[${x.tanya.tema}]</small></div>`).join('');
+  wl.innerHTML=tombol+(salahList.length===0?'<div style="color:#16a34a;font-weight:700;font-size:13px;margin-top:10px">🌟 Luar biasa! Semua jawaban benar!</div>':'<div style="font-size:12px;font-weight:700;color:#475569;text-align:left;margin-top:10px">Perlu diingat kembali:</div>'+salahList.map(x=>`<div class="wrong-item"><b>${x.tanya.h}</b> (${x.tanya.r}) = <b>${x.jawab}</b> <small>[${x.tanya.tema}]</small></div>`).join(''));
 }
 render();
 </script>
 </body>
 </html>
+
 
