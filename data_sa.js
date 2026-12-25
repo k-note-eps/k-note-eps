@@ -164,7 +164,24 @@ const dataSA = {
     {k1:"장소", r1:"jangso", a1:"Tempat", k2:"위치 / 자리 / 곳", r2:"wichi / jari / got", a2:"Lokasi / Tempat"},
     {k1:"필요하다", r1:"piryohada", a1:"Membutuhkan", k2:"있어야 하다", r2:"isseoya hada", a2:"Harus ada / Diperlukan"},
     {k1:"훨씬", r1:"hwolssin", a1:"Jauh lebih", k2:"매우 / 아주", r2:"maeu / aju", a2:"Sangat / Amat"},
-    {k1:"힘이 들다", r1:"himi deulda", a1:"Lelah / Berat", k2:"피곤하다 / 힘이 없다", r2:"pigonhada / himi eopda", a2:"Lelah / Tidak bertenaga"}
+    {k1:"힘이 들다", r1:"himi deulda", a1:"Lelah / Berat", k2:"피곤하다 / 힘이 없다", r2:"pigonhada / himi eopda", a2:"Lelah / Tidak bertenaga"},
+    {k1:"월급", r1:"wolgeup", a1:"Gaji bulanan", k2:"급여", r2:"geupyeo", a2:"Gaji / Upah"},
+    {k1:"일터", r1:"ilteo", a1:"Tempat kerja", k2:"직장", r2:"jikjang", a2:"Tempat kerja / Kantor"},
+    {k1:"끝나다", r1:"kkeunnada", a1:"Selesai / Berakhir", k2:"마치다", r2:"machida", a2:"Selesai / Menyelesaikan"},
+    {k1:"시작하다", r1:"sijakhada", a1:"Memulai", k2:"개시하다", r2:"gaesihada", a2:"Memulai / Membuka"},
+    {k1:"돕다", r1:"dopda", a1:"Membantu", k2:"거들다", r2:"geodeulda", a2:"Membantu / Menolong"},
+    {k1:"알리다", r1:"allida", a1:"Memberitahu", k2:"통보하다", r2:"tongbohada", a2:"Memberitahukan / Mengumumkan"},
+    {k1:"다치다", r1:"dachida", a1:"Terluka", k2:"부상당하다", r2:"busangdanghada", a2:"Mengalami luka / Cedera"},
+    {k1:"고장 나다", r1:"gojang nada", a1:"Rusak", k2:"망가지다", r2:"manggajida", a2:"Rusak / Hancur"},
+    {k1:"닦다", r1:"dakda", a1:"Membersihkan / Mengelap", k2:"씻다", r2:"ssitda", a2:"Mencuci / Membersihkan"},
+    {k1:"모으다", r1:"moeuda", a1:"Mengumpulkan", k2:"수집하다", r2:"sujiphada", a2:"Mengumpulkan"},
+    {k1:"나누다", r1:"nanuda", a1:"Membagi", k2:"분배하다", r2:"bunbaehada", a2:"Membagikan / Mendistribusikan"},
+    {k1:"빌리다", r1:"billida", a1:"Meminjam / Menyewa", k2:"대여하다", r2:"daeyeohada", a2:"Menyewakan / Meminjamkan"},
+    {k1:"받다", r1:"batda", a1:"Menerima", k2:"수령하다", r2:"suryeonghada", a2:"Menerima (gaji/paket)"},
+    {k1:"확인하다", r1:"hwaginhada", a1:"Memeriksa / Mengecek", k2:"점검하다", r2:"jeomgeomhada", a2:"Memeriksa / Menginspeksi"},
+    {k1:"준비하다", r1:"junbihada", a1:"Menyiapkan", k2:"마련하다", r2:"maryeonhada", a2:"Menyediakan / Menyiapkan"},
+    {k1:"참다", r1:"chamda", a1:"Menahan / Bersabar", k2:"견디다", r2:"gyeondida", a2:"Bertahan / Menahan"}
+
   ],
     antonim: [
     {k1:"가다", r1:"gada", a1:"Pergi", k2:"오다", r2:"oda", a2:"Datang"},
@@ -263,7 +280,24 @@ const dataSA = {
     {k1:"강제", r1:"gangje", a1:"Paksaan", k2:"자진", r2:"jajin", a2:"Sukarela"},
     {k1:"같이", r1:"gachi", a1:"Bersama", k2:"혼자", r2:"honja", a2:"Sendiri"},
     {k1:"개업", r1:"gaeeop", a1:"Buka toko/usaha", k2:"폐업", r2:"pyeeop", a2:"Tutup toko (Bangkrut)"},
-    {k1:"구입하다", r1:"guiphada", a1:"Membeli", k2:"판매하다", r2:"panmaehada", a2:"Menjual"}
+    {k1:"구입하다", r1:"guiphada", a1:"Membeli", k2:"판매하다", r2:"panmaehada", a2:"Menjual"},
+    {k1:"켜다", r1:"kyeoda", a1:"Menyalakan", k2:"끄다", r2:"kkeuda", a2:"Mematikan"},
+    {k1:"싣다", r1:"sitda", a1:"Memuat barang", k2:"내리다", r2:"naerida", a2:"Menurunkan barang"},
+    {k1:"올리다", r1:"ollida", a1:"Menaikkan", k2:"내리다", r2:"naerida", a2:"Menurunkan"},
+    {k1:"붙이다", r1:"buchida", a1:"Menempelkan", k2:"떼다", r2:"tteda", a2:"Melepas tempelan"},
+    {k1:"잠그다", r1:"jamgeuda", a1:"Mengunci", k2:"열다", r2:"yeolda", a2:"Membuka kunci"},
+    {k1:"채우다", r1:"chaeuda", a1:"Mengisi", k2:"비우다", r2:"biuda", a2:"Mengosongkan"},
+    {k1:"묶다", r1:"mukda", a1:"Mengikat", k2:"풀다", r2:"pulda", a2:"Melepas ikatan"},
+    {k1:"접다", r1:"jeopda", a1:"Melipat", k2:"펴다", r2:"pyeoda", a2:"Membentangkan"},
+    {k1:"신다", r1:"sinda", a1:"Memakai (alas kaki)", k2:"벗다", r2:"beotda", a2:"Melepaskan"},
+    {k1:"쓰다", r1:"sseuda", a1:"Memakai (topi/helm)", k2:"벗다", r2:"beotda", a2:"Melepaskan"},
+    {k1:"입국하다", r1:"ipgukhada", a1:"Masuk negara", k2:"출국하다", r2:"chulgukhada", a2:"Keluar negara"},
+    {k1:"승차하다", r1:"seungchahada", a1:"Naik kendaraan", k2:"하차하다", r2:"hachahada", a2:"Turun kendaraan"},
+    {k1:"합격하다", r1:"hapgyeokhada", a1:"Lulus ujian", k2:"불합격하다", r2:"bulhapgyeokhada", a2:"Tidak lulus ujian"},
+    {k1:"허락하다", r1:"heorakhada", a1:"Mengizinkan", k2:"금지하다", r2:"geumjihada", a2:"Melarang"},
+    {k1:"복잡하다", r1:"bokjaphada", a1:"Rumit", k2:"간단하다", r2:"gandanhada", a2:"Sederhana"},
+    {k1:"젖다", r1:"jeotda", a1:"Basah", k2:"마르다", r2:"mareuda", a2:"Kering"}
+
   ],
 
     berkaitan: [
