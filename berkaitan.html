@@ -99,12 +99,11 @@ function mulaiTes(){
   document.getElementById('viewTes').classList.remove('hide');
   document.getElementById('tesPlay').classList.remove('hide');
   document.getElementById('tesResult').classList.add('hide');
-  const semuaTema=dataSA.berkaitan.map(x=>x.tema);
   let kolam=[];
   dataSA.berkaitan.forEach(t=>t.kata.forEach(k=>kolam.push({tema:t.tema,h:k.h,r:k.r,a:k.a})));
   soalList=acak(kolam).slice(0,10).map(item=>{
-    const salahTema=acak(semuaTema.filter(tm=>tm!==item.tema)).slice(0,3);
-    return {tanya:item,jawab:item.tema,pilihan:acak([item.tema,...salahTema])};
+    const salahArti=acak(kolam.filter(k=>k.a.toLowerCase()!==item.a.toLowerCase())).slice(0,3).map(k=>k.a);
+    return {tanya:item,jawab:item.a,pilihan:acak([item.a,...salahArti])};
   });
   idxSoal=0; skor=0; salahList=[];
   tampilSoal();
@@ -114,14 +113,15 @@ function tampilSoal(){
   kataAktif=s.tanya.h;
   document.getElementById('qNo').innerText=`Soal ${idxSoal+1} / ${soalList.length}`;
   document.getElementById('qSkor').innerText=`Skor: ${skor*10}`;
+  document.querySelector('.q-badge').innerText='Pilih Arti Bahasa Indonesia';
   document.getElementById('qWord').innerText=s.tanya.h;
   document.getElementById('qHint').innerText=`(${s.tanya.r})`;
-  document.getElementById('qChoices').innerHTML=s.pilihan.map((p,i)=>`<button class="ans-btn" onclick="cekJawaban(${i},this)">📌 ${p}</button>`).join('');
+  document.getElementById('qChoices').innerHTML=s.pilihan.map((p,i)=>`<button class="ans-btn" onclick="cekJawaban(${i},this)">${p}</button>`).join('');
 }
 function cekJawaban(idx,btn){
   const s=soalList[idxSoal], dipilih=s.pilihan[idx], btns=document.querySelectorAll('.ans-btn');
   btns.forEach(b=>b.disabled=true);
-  document.getElementById('qHint').innerText=`(${s.tanya.r}) — ${s.tanya.a}`;
+  document.getElementById('qHint').innerText=`(${s.tanya.r}) — Tema: ${s.tanya.tema}`;
   if(dipilih===s.jawab){btn.classList.add('benar');skor++;}
   else{
     btn.classList.add('salah');
@@ -138,7 +138,7 @@ function tampilHasil(){
   document.getElementById('resDesc').innerText=`Kamu menjawab benar ${skor} dari ${soalList.length} soal.`;
   const wl=document.getElementById('wrongList');
   if(salahList.length===0) wl.innerHTML='<div style="color:#16a34a;font-weight:700;font-size:13px">🌟 Luar biasa! Semua jawaban benar!</div>';
-  else wl.innerHTML='<div style="font-size:12px;font-weight:700;color:#475569;text-align:left">Perlu diingat kembali:</div>'+salahList.map(x=>`<div class="wrong-item"><b>${x.tanya.h}</b> (${x.tanya.a}) → Tema: <b>${x.jawab}</b></div>`).join('');
+  else wl.innerHTML='<div style="font-size:12px;font-weight:700;color:#475569;text-align:left">Perlu diingat kembali:</div>'+salahList.map(x=>`<div class="wrong-item"><b>${x.tanya.h}</b> (${x.tanya.r}) = <b>${x.jawab}</b> <small>[${x.tanya.tema}]</small></div>`).join('');
 }
 render();
 </script>
