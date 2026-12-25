@@ -76,7 +76,7 @@
       dataBab[bab].forEach(item => {
         wadah.innerHTML += `
           <div class="card">
-            <img src="${item.img}" alt="${item.k}">
+            <img src="gambar/${item.img}" alt="${item.k}">
             <div class="korea">${item.k}</div>
             <div class="indo">${item.i}</div>
             <button class="btn-audio" onclick="ucapkan('${item.k}')">🔊 Dengar</button>
@@ -100,7 +100,7 @@
       const bab = document.getElementById('pilihBab').value;
       document.getElementById('infoSoal').innerText = `Soal ${idx + 1} / ${soal.length}`;
       document.getElementById('infoSkor').innerText = `Benar: ${skor}`;
-      document.getElementById('gambarSoal').src = s.img;
+      document.getElementById('gambarSoal').src = 'gambar/' + s.img;
 
       let opsi = [s.k];
       let lain = dataBab[bab].filter(x => x.k !== s.k).map(x => x.k).sort(() => Math.random() - 0.5);
