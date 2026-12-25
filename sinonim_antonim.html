@@ -133,8 +133,7 @@ function mulaiKuis(){
   if(jenisTes==='sinonim') sumber=dataSA.sinonim.map(x=>({...x,tipe:'sinonim'}));
   else if(jenisTes==='antonim') sumber=dataSA.antonim.map(x=>({...x,tipe:'antonim'}));
   else sumber=[...dataSA.sinonim.map(x=>({...x,tipe:'sinonim'})),...dataSA.antonim.map(x=>({...x,tipe:'antonim'}))];
-  const terpilih=acak(sumber).slice(0,10);
-  soalList=terpilih.map(item=>{
+  soalList=acak(sumber).map(item=>{
     const balik=Math.random()>0.5;
     const tanya={k:balik?item.k2:item.k1, r:balik?item.r2:item.r1, a:balik?item.a2:item.a1};
     const jawab={k:balik?item.k1:item.k2, r:balik?item.r1:item.r2, a:balik?item.a1:item.a2};
@@ -152,7 +151,7 @@ function tampilSoal(){
   const s=soalList[idxSoal];
   kataAktif=s.tanya.k;
   document.getElementById('qNo').innerText=`Soal ${idxSoal+1} / ${soalList.length}`;
-  document.getElementById('qSkor').innerText=`Skor: ${skor*10}`;
+  document.getElementById('qSkor').innerHTML=`Benar: ${skor} <button onclick="tampilHasil()" style="margin-left:6px;background:#fee2e2;color:#b91c1c;border:none;border-radius:6px;padding:3px 7px;font-size:11px;font-weight:700;cursor:pointer">⏹️ Selesai</button>`;
   document.getElementById('qBadge').innerText=s.tipe==='sinonim'?'Cari Sinonim (= Persamaan Kata)':'Cari Antonim (↔ Lawan Kata)';
   document.getElementById('qBadge').style.background=s.tipe==='sinonim'?'#4f46e5':'#0d9488';
   document.getElementById('qWord').innerText=s.tanya.k;
@@ -177,10 +176,12 @@ function cekJawaban(idx,btn){
   setTimeout(()=>{idxSoal++;if(idxSoal<soalList.length)tampilSoal();else tampilHasil();},1100);
 }
 function tampilHasil(){
+  const dijawab=idxSoal===0?1:idxSoal;
+  const nilai=Math.round((skor/dijawab)*100);
   document.getElementById('tesPlay').classList.add('hide');
   document.getElementById('tesResult').classList.remove('hide');
-  document.getElementById('resScore').innerText=`${skor*10} / 100`;
-  document.getElementById('resDesc').innerText=`Kamu menjawab benar ${skor} dari ${soalList.length} soal.`;
+  document.getElementById('resScore').innerText=`${nilai} / 100`;
+  document.getElementById('resDesc').innerText=`Kamu menjawab benar ${skor} dari ${idxSoal} soal yang dikerjakan (Total ${soalList.length} soal).`;
   const wl=document.getElementById('wrongList');
   if(salahList.length===0) wl.innerHTML='<div style="color:#16a34a;font-weight:700;font-size:13px">🌟 Luar biasa! Semua jawaban benar!</div>';
   else wl.innerHTML='<div style="font-size:12px;font-weight:700;color:#475569;text-align:left">Perlu diingat kembali:</div>'+salahList.map(x=>`<div class="wrong-item"><b>${x.tanya.k}</b> (${x.tanya.a}) ${x.tipe==='sinonim'?'=':'↔'} <b>${x.jawab.k}</b> (${x.jawab.a})</div>`).join('');
