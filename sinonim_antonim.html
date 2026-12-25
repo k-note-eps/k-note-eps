@@ -8,7 +8,8 @@ body{font-family:sans-serif;background:#f0f4f8;margin:0;padding:16px;display:fle
 .box{background:#fff;padding:22px;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.07);width:100%;max-width:420px;box-sizing:border-box}
 .bhome{display:inline-block;background:#e2e8f0;color:#334155;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;margin-bottom:14px}
 h2{text-align:center;color:#0f172a;margin:0 0 4px;font-size:20px}.sub{text-align:center;color:#64748b;font-size:13px;margin-bottom:16px}
-.tabs{display:flex;gap:8px;margin-bottom:12px}.tab{flex:1;padding:10px;border:none;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;background:#e2e8f0;color:#475569}.tab.aktif{background:#4f46e5;color:#fff}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tab{flex:1;padding:10px 6px;border:none;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;background:#e2e8f0;color:#475569}.tab.aktif{background:#4f46e5;color:#fff}
+.tab.tes-btn{background:#fef3c7;color:#b45309;border:1px solid #fcd34d}.tab.tes-btn.aktif{background:#d97706;color:#fff;border-color:#d97706}
 input{width:100%;padding:11px;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;margin-bottom:8px}
 .info-tot{font-size:12px;color:#64748b;margin-bottom:12px;text-align:right;font-weight:700}
 .item{background:#eef2ff;border:1px solid #c7d2fe;padding:14px;border-radius:12px;margin-bottom:10px}
@@ -18,6 +19,23 @@ input{width:100%;padding:11px;box-sizing:border-box;border:1px solid #cbd5e1;bor
 .spk{background:#dbeafe;color:#1d4ed8;border:none;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:700;cursor:pointer;margin-top:5px}
 .btn-more{width:100%;padding:12px;background:#e0e7ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;margin-top:4px}
 .hide{display:none!important}
+.quiz-setup{background:#fffbeb;border:1px solid #fde68a;padding:16px;border-radius:12px;text-align:center}
+.quiz-setup h3{margin:0 0 8px;color:#92400e;font-size:16px}.quiz-setup p{margin:0 0 14px;font-size:13px;color:#78350f}
+.q-opt-row{display:flex;gap:8px;margin-bottom:12px}
+.q-opt{flex:1;padding:10px;border:2px solid #fcd34d;background:#fff;color:#92400e;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer}
+.q-opt.selected{background:#f59e0b;color:#fff;border-color:#d97706}
+.btn-start{width:100%;padding:12px;background:#4f46e5;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
+.quiz-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#475569;margin-bottom:10px}
+.quiz-card{background:#eef2ff;border:1px solid #c7d2fe;padding:18px;border-radius:14px;text-align:center;margin-bottom:12px}
+.q-badge{display:inline-block;background:#4f46e5;color:#fff;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;margin-bottom:8px}
+.q-word{font-size:26px;font-weight:800;color:#1e1b4b;display:block;margin-bottom:4px}.q-hint{font-size:12px;color:#64748b;display:block;margin-bottom:8px}
+.ans-btn{width:100%;padding:12px;margin-bottom:8px;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;text-align:left;font-size:14px;font-weight:700;color:#1e293b;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.ans-btn:hover:not(:disabled){border-color:#4f46e5;background:#eef2ff}
+.ans-btn.benar{background:#dcfce7;border-color:#16a34a;color:#14532d}.ans-btn.salah{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.ans-sub{font-size:11px;font-weight:400;color:#64748b}
+.res-box{background:#f8fafc;border:1px solid #cbd5e1;padding:16px;border-radius:12px;text-align:center}
+.res-score{font-size:32px;font-weight:800;color:#4f46e5;margin:6px 0}
+.wrong-item{background:#fee2e2;border-left:4px solid #dc2626;padding:8px 10px;border-radius:6px;text-align:left;font-size:12px;margin-top:8px;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -26,21 +44,63 @@ input{width:100%;padding:11px;box-sizing:border-box;border:1px solid #cbd5e1;bor
   <h2>🔄 Sinonim & Antonim</h2>
   <p class="sub">Persamaan (=) & lawan kata (↔) EPS-TOPIK</p>
   <div class="tabs">
-    <button id="tSin" class="tab aktif" onclick="setMode('sinonim')">= Sinonim (비슷말)</button>
-    <button id="tAnt" class="tab" onclick="setMode('antonim')">↔ Antonim (반대말)</button>
+    <button id="tSin" class="tab aktif" onclick="setMode('sinonim')">= Sinonim</button>
+    <button id="tAnt" class="tab" onclick="setMode('antonim')">↔ Antonim</button>
+    <button id="tTes" class="tab tes-btn" onclick="bukaTes()">📝 Tes / Uji</button>
   </div>
-  <input type="text" id="cari" placeholder="Cari kata Korea atau arti Indonesia..." oninput="resetRender()">
-  <div class="info-tot" id="infoTot">Menampilkan 0 kata</div>
-  <div id="daftar"></div>
-  <button id="btnMore" class="btn-more hide" onclick="muatLagi()">⬇️ Tampilkan Lebih Banyak</button>
+  <div id="viewDaftar">
+    <input type="text" id="cari" placeholder="Cari kata Korea atau arti Indonesia..." oninput="resetRender()">
+    <div class="info-tot" id="infoTot">Menampilkan 0 kata</div>
+    <div id="daftar"></div>
+    <button id="btnMore" class="btn-more hide" onclick="muatLagi()">⬇️ Tampilkan Lebih Banyak</button>
+  </div>
+  <div id="viewTes" class="hide">
+    <div id="tesSetup" class="quiz-setup">
+      <h3>📝 Uji Hafalan Sinonim & Antonim</h3>
+      <p>Pilih jenis soal (10 soal pilihan ganda acak):</p>
+      <div class="q-opt-row">
+        <button id="optSin" class="q-opt selected" onclick="pilihJenis('sinonim')">= Sinonim</button>
+        <button id="optAnt" class="q-opt" onclick="pilihJenis('antonim')">↔ Antonim</button>
+        <button id="optMix" class="q-opt" onclick="pilihJenis('campur')">🔀 Campur</button>
+      </div>
+      <button class="btn-start" onclick="mulaiKuis()">🚀 Mulai Tes Sekarang</button>
+    </div>
+    <div id="tesPlay" class="hide">
+      <div class="quiz-head"><span id="qNo">Soal 1 / 10</span><span id="qSkor">Skor: 0</span></div>
+      <div class="quiz-card">
+        <span id="qBadge" class="q-badge">Cari Sinonim (=)</span>
+        <span id="qWord" class="q-word">어둡다</span>
+        <span id="qHint" class="q-hint">(eodupda)</span>
+        <button id="qSpk" class="spk" onclick="suaraSoal()">🔊 Dengarkan Kata</button>
+      </div>
+      <div id="qChoices"></div>
+    </div>
+    <div id="tesResult" class="hide res-box">
+      <h3 style="margin:0;color:#0f172a">🎉 Hasil Tes Selesai!</h3>
+      <div id="resScore" class="res-score">80 / 100</div>
+      <p id="resDesc" style="font-size:13px;color:#475569;margin:0 0 12px"></p>
+      <button class="btn-start" onclick="mulaiKuis()">🔄 Ulangi Tes Lagi</button>
+      <div id="wrongList" style="margin-top:12px"></div>
+    </div>
+  </div>
 </div>
 <script src="data_sa.js"></script>
 <script>
 let mode='sinonim', batas=30;
-function setMode(m){mode=m;document.getElementById('tSin').classList.toggle('aktif',m==='sinonim');document.getElementById('tAnt').classList.toggle('aktif',m==='antonim');resetRender()}
+let jenisTes='sinonim', soalList=[], idxSoal=0, skor=0, salahList=[], kataAktif='';
+function setMode(m){
+  mode=m;
+  document.getElementById('tSin').classList.toggle('aktif',m==='sinonim');
+  document.getElementById('tAnt').classList.toggle('aktif',m==='antonim');
+  document.getElementById('tTes').classList.remove('aktif');
+  document.getElementById('viewDaftar').classList.remove('hide');
+  document.getElementById('viewTes').classList.add('hide');
+  resetRender();
+}
 function resetRender(){batas=30;render()}
 function muatLagi(){batas+=30;render()}
 function suara(t){if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}}
+function suaraSoal(){suara(kataAktif)}
 function render(){
   if(typeof dataSA==='undefined')return;
   const q=document.getElementById('cari').value.trim().toLowerCase(),sym=mode==='sinonim'?'=':'↔',wadah=document.getElementById('daftar');
@@ -49,6 +109,81 @@ function render(){
   document.getElementById('infoTot').innerText=`Menampilkan ${tampil.length} dari ${hasil.length} pasangan`;
   wadah.innerHTML=tampil.map(x=>`<div class="item"><div class="row"><div class="kata"><span class="hg">${x.k1}</span><span class="rm">(${x.r1})</span><span class="ar">${x.a1}</span><button class="spk" onclick="suara('${x.k1}')">🔊</button></div><div class="simbol">${sym}</div><div class="kata"><span class="hg">${x.k2}</span><span class="rm">(${x.r2})</span><span class="ar">${x.a2}</span><button class="spk" onclick="suara('${x.k2}')">🔊</button></div></div></div>`).join('');
   document.getElementById('btnMore').classList.toggle('hide',tampil.length>=hasil.length);
+}
+function bukaTes(){
+  document.getElementById('tSin').classList.remove('aktif');
+  document.getElementById('tAnt').classList.remove('aktif');
+  document.getElementById('tTes').classList.add('aktif');
+  document.getElementById('viewDaftar').classList.add('hide');
+  document.getElementById('viewTes').classList.remove('hide');
+  document.getElementById('tesSetup').classList.remove('hide');
+  document.getElementById('tesPlay').classList.add('hide');
+  document.getElementById('tesResult').classList.add('hide');
+}
+function pilihJenis(j){
+  jenisTes=j;
+  document.getElementById('optSin').classList.toggle('selected',j==='sinonim');
+  document.getElementById('optAnt').classList.toggle('selected',j==='antonim');
+  document.getElementById('optMix').classList.toggle('selected',j==='campur');
+}
+function acak(arr){return arr.slice().sort(()=>Math.random()-0.5)}
+function mulaiKuis(){
+  if(typeof dataSA==='undefined')return;
+  let sumber=[];
+  if(jenisTes==='sinonim') sumber=dataSA.sinonim.map(x=>({...x,tipe:'sinonim'}));
+  else if(jenisTes==='antonim') sumber=dataSA.antonim.map(x=>({...x,tipe:'antonim'}));
+  else sumber=[...dataSA.sinonim.map(x=>({...x,tipe:'sinonim'})),...dataSA.antonim.map(x=>({...x,tipe:'antonim'}))];
+  const terpilih=acak(sumber).slice(0,10);
+  soalList=terpilih.map(item=>{
+    const balik=Math.random()>0.5;
+    const tanya={k:balik?item.k2:item.k1, r:balik?item.r2:item.r1, a:balik?item.a2:item.a1};
+    const jawab={k:balik?item.k1:item.k2, r:balik?item.r1:item.r2, a:balik?item.a1:item.a2};
+    const kolam=dataSA[item.tipe].filter(x=>x.k1!==jawab.k && x.k2!==jawab.k && x.k1!==tanya.k && x.k2!==tanya.k);
+    const pengecoh=acak(kolam).slice(0,3).map(x=>({k:x.k2,r:x.r2,a:x.a2}));
+    return {tipe:item.tipe,tanya,jawab,pilihan:acak([jawab,...pengecoh])};
+  });
+  idxSoal=0; skor=0; salahList=[];
+  document.getElementById('tesSetup').classList.add('hide');
+  document.getElementById('tesResult').classList.add('hide');
+  document.getElementById('tesPlay').classList.remove('hide');
+  tampilSoal();
+}
+function tampilSoal(){
+  const s=soalList[idxSoal];
+  kataAktif=s.tanya.k;
+  document.getElementById('qNo').innerText=`Soal ${idxSoal+1} / ${soalList.length}`;
+  document.getElementById('qSkor').innerText=`Skor: ${skor*10}`;
+  document.getElementById('qBadge').innerText=s.tipe==='sinonim'?'Cari Sinonim (= Persamaan Kata)':'Cari Antonim (↔ Lawan Kata)';
+  document.getElementById('qBadge').style.background=s.tipe==='sinonim'?'#4f46e5':'#0d9488';
+  document.getElementById('qWord').innerText=s.tanya.k;
+  document.getElementById('qHint').innerText=`(${s.tanya.r})`;
+  const wadah=document.getElementById('qChoices');
+  wadah.innerHTML=s.pilihan.map((p,i)=>`<button class="ans-btn" onclick="cekJawaban(${i},this)"><span>${p.k} <span class="ans-sub">(${p.r})</span></span><span class="ans-sub hide-arti">${p.a}</span></button>`).join('');
+  document.querySelectorAll('.hide-arti').forEach(el=>el.style.display='none');
+}
+function cekJawaban(idx,btn){
+  const s=soalList[idxSoal];
+  const dipilih=s.pilihan[idx];
+  const btns=document.querySelectorAll('.ans-btn');
+  btns.forEach(b=>b.disabled=true);
+  document.querySelectorAll('.hide-arti').forEach(el=>el.style.display='inline');
+  if(dipilih.k===s.jawab.k){btn.classList.add('benar');skor++;}
+  else{
+    btn.classList.add('salah');
+    btns.forEach((b,i)=>{if(s.pilihan[i].k===s.jawab.k)b.classList.add('benar')});
+    salahList.push({tipe:s.tipe,tanya:s.tanya,jawab:s.jawab,dipilih});
+  }
+  suara(s.jawab.k);
+  setTimeout(()=>{idxSoal++;if(idxSoal<soalList.length)tampilSoal();else tampilHasil();},1100);
+}
+function tampilHasil(){
+  document.getElementById('tesPlay').classList.add('hide');
+  document.getElementById('tesResult').classList.remove('hide');
+  document.getElementById('resScore').innerText=`${skor*10} / 100`;
+  document.getElementById('resDesc').innerText=`Kamu menjawab benar ${skor} dari ${soalList.length} soal.`;
+  const wl=document.getElementById('wrongList');
+  if(salahList.length===0) wl.innerHTML='<div style="color:#16a34a;font-weight:700;font-size:13px">🌟 Luar biasa! Semua jawaban benar!</div>';
+  else wl.innerHTML='<div style="font-size:12px;font-weight:700;color:#475569;text-align:left">Perlu diingat kembali:</div>'+salahList.map(x=>`<div class="wrong-item"><b>${x.tanya.k}</b> (${x.tanya.a}) ${x.tipe==='sinonim'?'=':'↔'} <b>${x.jawab.k}</b> (${x.jawab.a})</div>`).join('');
 }
 render();
 </script>
