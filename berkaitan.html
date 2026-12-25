@@ -7,19 +7,30 @@
 body{font-family:sans-serif;background:#f0f4f8;margin:0;padding:16px;display:flex;justify-content:center;color:#1e293b}
 .box{background:#fff;padding:22px;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.07);width:100%;max-width:420px;box-sizing:border-box}
 .bhome{display:inline-block;background:#e2e8f0;color:#334155;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;margin-bottom:14px}
-h2{text-align:center;color:#0f172a;margin:0 0 4px;font-size:20px}.sub{text-align:center;color:#64748b;font-size:13px;margin-bottom:16px}
+h2{text-align:center;color:#0f172a;margin:0 0 4px;font-size:20px}.sub{text-align:center;color:#64748b;font-size:13px;margin-bottom:14px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tab{flex:1;padding:10px;border:none;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;background:#e2e8f0;color:#475569}.tab.aktif{background:#d97706;color:#fff}
+.tab.tes-btn{background:#eef2ff;color:#4f46e5;border:1px solid #c7d2fe}.tab.tes-btn.aktif{background:#4f46e5;color:#fff;border-color:#4f46e5}
 input{width:100%;padding:11px;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;margin-bottom:8px}
 .info-tot{font-size:12px;color:#64748b;margin-bottom:12px;text-align:right;font-weight:700}
 .item{background:#fffbeb;border:1px solid #fde68a;padding:14px;border-radius:12px;margin-bottom:12px}
 .tema-jdl{font-size:15px;font-weight:800;color:#92400e;margin-bottom:10px;padding-bottom:6px;border-bottom:1px dashed #fcd34d;display:flex;align-items:center;gap:6px}
 .grid-rel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .chip{background:#fff;border:1px solid #fde68a;padding:9px 6px;border-radius:10px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.04)}
-.hg{font-size:16px;font-weight:800;color:#78350f;display:block}
-.rm{font-size:11px;color:#64748b;display:block;margin-top:2px}
-.ar{font-size:12px;font-weight:700;color:#1e293b;display:block;margin-top:3px}
+.hg{font-size:16px;font-weight:800;color:#78350f;display:block}.rm{font-size:11px;color:#64748b;display:block;margin-top:2px}.ar{font-size:12px;font-weight:700;color:#1e293b;display:block;margin-top:3px}
 .spk{background:#fef3c7;color:#b45309;border:none;border-radius:6px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;margin-top:6px}
 .btn-more{width:100%;padding:12px;background:#fef3c7;color:#92400e;border:1px solid #fde68a;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;margin-top:4px}
 .hide{display:none!important}
+.quiz-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#475569;margin-bottom:10px}
+.quiz-card{background:#fffbeb;border:1px solid #fde68a;padding:18px;border-radius:14px;text-align:center;margin-bottom:12px}
+.q-badge{display:inline-block;background:#d97706;color:#fff;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;margin-bottom:8px}
+.q-word{font-size:24px;font-weight:800;color:#78350f;display:block;margin-bottom:4px}.q-hint{font-size:12px;color:#64748b;display:block;margin-bottom:6px}
+.ans-btn{width:100%;padding:12px;margin-bottom:8px;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;text-align:left;font-size:13px;font-weight:700;color:#1e293b;cursor:pointer}
+.ans-btn:hover:not(:disabled){border-color:#d97706;background:#fffbeb}
+.ans-btn.benar{background:#dcfce7;border-color:#16a34a;color:#14532d}.ans-btn.salah{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.btn-start{width:100%;padding:12px;background:#4f46e5;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
+.res-box{background:#f8fafc;border:1px solid #cbd5e1;padding:16px;border-radius:12px;text-align:center}
+.res-score{font-size:32px;font-weight:800;color:#d97706;margin:6px 0}
+.wrong-item{background:#fee2e2;border-left:4px solid #dc2626;padding:8px 10px;border-radius:6px;text-align:left;font-size:12px;margin-top:8px;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -27,17 +38,49 @@ input{width:100%;padding:11px;box-sizing:border-box;border:1px solid #cbd5e1;bor
   <a href="index.html?beranda=1" onclick="sessionStorage.setItem('keBeranda','1')" class="bhome">⬅️ Kembali ke Halaman Beranda</a>
   <h2>🔗 Kata Berkaitan (관련어)</h2>
   <p class="sub">Kelompok kosakata satu tema EPS-TOPIK</p>
-  <input type="text" id="cari" placeholder="Cari tema, kata Korea, atau arti..." oninput="resetRender()">
-  <div class="info-tot" id="infoTot">Menampilkan 0 kelompok</div>
-  <div id="daftar"></div>
-  <button id="btnMore" class="btn-more hide" onclick="muatLagi()">⬇️ Tampilkan Lebih Banyak</button>
+  <div class="tabs">
+    <button id="tDaftar" class="tab aktif" onclick="bukaDaftar()">📚 Daftar Tema</button>
+    <button id="tTes" class="tab tes-btn" onclick="mulaiTes()">📝 Tes / Uji (10 Soal)</button>
+  </div>
+  <div id="viewDaftar">
+    <input type="text" id="cari" placeholder="Cari tema, kata Korea, atau arti..." oninput="resetRender()">
+    <div class="info-tot" id="infoTot">Menampilkan 0 kelompok</div>
+    <div id="daftar"></div>
+    <button id="btnMore" class="btn-more hide" onclick="muatLagi()">⬇️ Tampilkan Lebih Banyak</button>
+  </div>
+  <div id="viewTes" class="hide">
+    <div id="tesPlay">
+      <div class="quiz-head"><span id="qNo">Soal 1 / 10</span><span id="qSkor">Skor: 0</span></div>
+      <div class="quiz-card">
+        <span class="q-badge">Pilih Tema yang Berkaitan</span>
+        <span id="qWord" class="q-word"></span>
+        <span id="qHint" class="q-hint"></span>
+        <button class="spk" onclick="suaraSoal()">🔊 Dengarkan Kata</button>
+      </div>
+      <div id="qChoices"></div>
+    </div>
+    <div id="tesResult" class="hide res-box">
+      <h3 style="margin:0;color:#0f172a">🎉 Hasil Tes Selesai!</h3>
+      <div id="resScore" class="res-score">0 / 100</div>
+      <p id="resDesc" style="font-size:13px;color:#475569;margin:0 0 12px"></p>
+      <button class="btn-start" onclick="mulaiTes()">🔄 Ulangi Tes Lagi</button>
+      <div id="wrongList" style="margin-top:12px"></div>
+    </div>
+  </div>
 </div>
 <script src="data_sa.js"></script>
 <script>
-let batas=20;
+let batas=20, soalList=[], idxSoal=0, skor=0, salahList=[], kataAktif='';
 function resetRender(){batas=20;render()}
 function muatLagi(){batas+=20;render()}
 function suara(t){if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}}
+function suaraSoal(){suara(kataAktif)}
+function bukaDaftar(){
+  document.getElementById('tDaftar').classList.add('aktif');
+  document.getElementById('tTes').classList.remove('aktif');
+  document.getElementById('viewDaftar').classList.remove('hide');
+  document.getElementById('viewTes').classList.add('hide');
+}
 function render(){
   if(typeof dataSA==='undefined'||!dataSA.berkaitan){document.getElementById('daftar').innerHTML='';return}
   const q=document.getElementById('cari').value.trim().toLowerCase(),wadah=document.getElementById('daftar');
@@ -46,6 +89,56 @@ function render(){
   document.getElementById('infoTot').innerText=`Menampilkan ${tampil.length} dari ${hasil.length} tema`;
   wadah.innerHTML=tampil.map(x=>`<div class="item"><div class="tema-jdl">📌 ${x.tema}</div><div class="grid-rel">${x.kata.map(k=>`<div class="chip"><span class="hg">${k.h}</span><span class="rm">(${k.r})</span><span class="ar">${k.a}</span><button class="spk" onclick="suara('${k.h}')">🔊</button></div>`).join('')}</div></div>`).join('');
   document.getElementById('btnMore').classList.toggle('hide',tampil.length>=hasil.length);
+}
+function acak(arr){return arr.slice().sort(()=>Math.random()-0.5)}
+function mulaiTes(){
+  if(typeof dataSA==='undefined'||!dataSA.berkaitan)return;
+  document.getElementById('tDaftar').classList.remove('aktif');
+  document.getElementById('tTes').classList.add('aktif');
+  document.getElementById('viewDaftar').classList.add('hide');
+  document.getElementById('viewTes').classList.remove('hide');
+  document.getElementById('tesPlay').classList.remove('hide');
+  document.getElementById('tesResult').classList.add('hide');
+  const semuaTema=dataSA.berkaitan.map(x=>x.tema);
+  let kolam=[];
+  dataSA.berkaitan.forEach(t=>t.kata.forEach(k=>kolam.push({tema:t.tema,h:k.h,r:k.r,a:k.a})));
+  soalList=acak(kolam).slice(0,10).map(item=>{
+    const salahTema=acak(semuaTema.filter(tm=>tm!==item.tema)).slice(0,3);
+    return {tanya:item,jawab:item.tema,pilihan:acak([item.tema,...salahTema])};
+  });
+  idxSoal=0; skor=0; salahList=[];
+  tampilSoal();
+}
+function tampilSoal(){
+  const s=soalList[idxSoal];
+  kataAktif=s.tanya.h;
+  document.getElementById('qNo').innerText=`Soal ${idxSoal+1} / ${soalList.length}`;
+  document.getElementById('qSkor').innerText=`Skor: ${skor*10}`;
+  document.getElementById('qWord').innerText=s.tanya.h;
+  document.getElementById('qHint').innerText=`(${s.tanya.r})`;
+  document.getElementById('qChoices').innerHTML=s.pilihan.map((p,i)=>`<button class="ans-btn" onclick="cekJawaban(${i},this)">📌 ${p}</button>`).join('');
+}
+function cekJawaban(idx,btn){
+  const s=soalList[idxSoal], dipilih=s.pilihan[idx], btns=document.querySelectorAll('.ans-btn');
+  btns.forEach(b=>b.disabled=true);
+  document.getElementById('qHint').innerText=`(${s.tanya.r}) — ${s.tanya.a}`;
+  if(dipilih===s.jawab){btn.classList.add('benar');skor++;}
+  else{
+    btn.classList.add('salah');
+    btns.forEach((b,i)=>{if(s.pilihan[i]===s.jawab)b.classList.add('benar')});
+    salahList.push(s);
+  }
+  suara(s.tanya.h);
+  setTimeout(()=>{idxSoal++;if(idxSoal<soalList.length)tampilSoal();else tampilHasil();},1200);
+}
+function tampilHasil(){
+  document.getElementById('tesPlay').classList.add('hide');
+  document.getElementById('tesResult').classList.remove('hide');
+  document.getElementById('resScore').innerText=`${skor*10} / 100`;
+  document.getElementById('resDesc').innerText=`Kamu menjawab benar ${skor} dari ${soalList.length} soal.`;
+  const wl=document.getElementById('wrongList');
+  if(salahList.length===0) wl.innerHTML='<div style="color:#16a34a;font-weight:700;font-size:13px">🌟 Luar biasa! Semua jawaban benar!</div>';
+  else wl.innerHTML='<div style="font-size:12px;font-weight:700;color:#475569;text-align:left">Perlu diingat kembali:</div>'+salahList.map(x=>`<div class="wrong-item"><b>${x.tanya.h}</b> (${x.tanya.a}) → Tema: <b>${x.jawab}</b></div>`).join('');
 }
 render();
 </script>
