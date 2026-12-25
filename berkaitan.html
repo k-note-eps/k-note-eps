@@ -101,7 +101,7 @@ function mulaiTes(){
   document.getElementById('tesResult').classList.add('hide');
   let kolam=[];
   dataSA.berkaitan.forEach(t=>t.kata.forEach(k=>kolam.push({tema:t.tema,h:k.h,r:k.r,a:k.a})));
-  soalList=acak(kolam).slice(0,10).map(item=>{
+  soalList=acak(kolam).map(item=>{
     const salahArti=acak(kolam.filter(k=>k.a.toLowerCase()!==item.a.toLowerCase())).slice(0,3).map(k=>k.a);
     return {tanya:item,jawab:item.a,pilihan:acak([item.a,...salahArti])};
   });
@@ -112,7 +112,7 @@ function tampilSoal(){
   const s=soalList[idxSoal];
   kataAktif=s.tanya.h;
   document.getElementById('qNo').innerText=`Soal ${idxSoal+1} / ${soalList.length}`;
-  document.getElementById('qSkor').innerText=`Skor: ${skor*10}`;
+  document.getElementById('qSkor').innerHTML=`Benar: ${skor} <button onclick="tampilHasil()" style="margin-left:6px;background:#fee2e2;color:#b91c1c;border:none;border-radius:6px;padding:3px 7px;font-size:11px;font-weight:700;cursor:pointer">⏹️ Selesai</button>`;
   document.querySelector('.q-badge').innerText='Pilih Arti Bahasa Indonesia';
   document.getElementById('qWord').innerText=s.tanya.h;
   document.getElementById('qHint').innerText=`(${s.tanya.r})`;
@@ -129,13 +129,15 @@ function cekJawaban(idx,btn){
     salahList.push(s);
   }
   suara(s.tanya.h);
-  setTimeout(()=>{idxSoal++;if(idxSoal<soalList.length)tampilSoal();else tampilHasil();},1200);
+  setTimeout(()=>{idxSoal++;if(idxSoal<soalList.length)tampilSoal();else tampilHasil();},1100);
 }
 function tampilHasil(){
+  const dijawab=idxSoal===0?1:idxSoal;
+  const nilai=Math.round((skor/dijawab)*100);
   document.getElementById('tesPlay').classList.add('hide');
   document.getElementById('tesResult').classList.remove('hide');
-  document.getElementById('resScore').innerText=`${skor*10} / 100`;
-  document.getElementById('resDesc').innerText=`Kamu menjawab benar ${skor} dari ${soalList.length} soal.`;
+  document.getElementById('resScore').innerText=`${nilai} / 100`;
+  document.getElementById('resDesc').innerText=`Kamu menjawab benar ${skor} dari ${idxSoal} soal yang dikerjakan (Total ${soalList.length} kata).`;
   const wl=document.getElementById('wrongList');
   if(salahList.length===0) wl.innerHTML='<div style="color:#16a34a;font-weight:700;font-size:13px">🌟 Luar biasa! Semua jawaban benar!</div>';
   else wl.innerHTML='<div style="font-size:12px;font-weight:700;color:#475569;text-align:left">Perlu diingat kembali:</div>'+salahList.map(x=>`<div class="wrong-item"><b>${x.tanya.h}</b> (${x.tanya.r}) = <b>${x.jawab}</b> <small>[${x.tanya.tema}]</small></div>`).join('');
@@ -144,3 +146,4 @@ render();
 </script>
 </body>
 </html>
+
