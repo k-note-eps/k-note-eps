@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Belajar Hangeul - K-Note EPS</title>
+<style>
+body{font-family:sans-serif;background:#f0f4f8;margin:0;padding:16px;display:flex;justify-content:center;color:#1e293b}
+.box{background:#fff;padding:22px;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.07);width:100%;max-width:420px;box-sizing:border-box}
+.bhome{display:inline-block;background:#e2e8f0;color:#334155;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;margin-bottom:14px}
+h2{text-align:center;color:#0f172a;margin:0 0 4px;font-size:20px}.sub{text-align:center;color:#64748b;font-size:13px;margin-bottom:14px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}.tab{flex:1;padding:10px 6px;border:none;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;background:#e2e8f0;color:#475569}.tab.aktif{background:#0284c7;color:#fff}
+.tab.tes-btn{background:#fef3c7;color:#b45309;border:1px solid #fcd34d}.tab.tes-btn.aktif{background:#d97706;color:#fff;border-color:#d97706}
+.sec-title{font-size:14px;font-weight:800;color:#0369a1;margin:14px 0 8px;padding-bottom:4px;border-bottom:2px solid #e0f2fe}
+.grid-hg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.card-hg{background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:10px 4px;text-align:center;cursor:pointer;transition:.15s}
+.card-hg:active{transform:scale(.95);background:#bae6fd}
+.hg-char{font-size:22px;font-weight:800;color:#0c4a6e;display:block}
+.hg-rom{font-size:11px;font-weight:700;color:#0284c7;display:block;margin-top:2px}
+.hg-name{font-size:10px;color:#64748b;display:block}
+.rule-card{background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0284c7;padding:12px;border-radius:10px;margin-bottom:10px}
+.rule-title{font-size:13px;font-weight:800;color:#0f172a;margin-bottom:4px}
+.rule-desc{font-size:12px;color:#475569;margin-bottom:8px;line-height:1.4}
+.ex-row{display:flex;gap:6px;flex-wrap:wrap}
+.ex-chip{background:#e0f2fe;color:#0369a1;padding:5px 9px;border-radius:8px;font-size:12px;font-weight:700;border:none;cursor:pointer}
+.hide{display:none!important}
+.quiz-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#475569;margin-bottom:10px}
+.quiz-card{background:#f0f9ff;border:1px solid #bae6fd;padding:18px;border-radius:14px;text-align:center;margin-bottom:12px}
+.q-badge{display:inline-block;background:#0284c7;color:#fff;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;margin-bottom:8px}
+.q-word{font-size:32px;font-weight:800;color:#0c4a6e;display:block;margin-bottom:6px}
+.spk{background:#bae6fd;color:#0369a1;border:none;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer}
+.ans-btn{width:100%;padding:12px;margin-bottom:8px;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;text-align:center;font-size:14px;font-weight:700;color:#1e293b;cursor:pointer}
+.ans-btn.benar{background:#dcfce7;border-color:#16a34a;color:#14532d}.ans-btn.salah{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.btn-start{width:100%;padding:12px;background:#0284c7;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer}
+.res-box{background:#f8fafc;border:1px solid #cbd5e1;padding:16px;border-radius:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="box">
+  <a href="index.html?beranda=1" onclick="sessionStorage.setItem('keBeranda','1')" class="bhome">⬅️ Kembali ke Halaman Beranda</a>
+  <h2>🇰🇷 Belajar Hangeul (한글)</h2>
+  <p class="sub">Klik huruf untuk mendengar pelafalan asli 🔊</p>
+  <div class="tabs">
+    <button id="tHuruf" class="tab aktif" onclick="setTab('huruf')">🔤 Huruf Dasar</button>
+    <button id="tBatchim" class="tab" onclick="setTab('batchim')">📖 Batchim & Bunyi</button>
+    <button id="tTes" class="tab tes-btn" onclick="mulaiTes()">📝 Tes Baca</button>
+  </div>
+  <div id="viewHuruf"></div>
+  <div id="viewBatchim" class="hide"></div>
+  <div id="viewTes" class="hide">
+    <div id="tesPlay">
+      <div class="quiz-head"><span id="qNo">Soal 1 / 20</span><span id="qSkor">Benar: 0</span></div>
+      <div class="quiz-card">
+        <span id="qBadge" class="q-badge">Bagaimana cara membacanya?</span>
+        <span id="qWord" class="q-word">가</span>
+        <button class="spk" onclick="suaraSoal()">🔊 Dengarkan Suara</button>
+      </div>
+      <div id="qChoices"></div>
+    </div>
+    <div id="tesResult" class="hide res-box">
+      <h3 style="margin:0;color:#0f172a">🎉 Tes Hangeul Selesai!</h3>
+      <div id="resScore" style="font-size:32px;font-weight:800;color:#0284c7;margin:6px 0">0 / 100</div>
+      <p id="resDesc" style="font-size:13px;color:#475569;margin:0 0 12px"></p>
+      <button class="btn-start" onclick="mulaiTes()">🔄 Ulangi Tes Lagi</button>
+    </div>
+  </div>
+</div>
+<script>
+const dataHuruf = {
+  "Konsonan Dasar (14)": [
+    ["ㄱ","g / k","Giyeok","가"],["ㄴ","n","Nieun","나"],["ㄷ","d / t","Digeut","다"],["ㄹ","r / l","Rieul","라"],
+    ["ㅁ","m","Mieum","마"],["ㅂ","b / p","Bieup","바"],["ㅅ","s","Siot","사"],["ㅇ","- / ng","Ieung","아"],
+    ["ㅈ","j","Jieut","자"],["ㅊ","ch","Chieut","차"],["ㅋ","kh","Kieuk","카"],["ㅌ","th","Tieut","타"],
+    ["ㅍ","ph","Pieup","파"],["ㅎ","h","Hieut","하"]
+  ],
+  "Konsonan Ganda (5)": [
+    ["ㄲ","kk","Ssang-giyeok","까"],["ㄸ","tt","Ssang-digeut","따"],["ㅃ","pp","Ssang-bieup","빠"],
+    ["ㅆ","ss","Ssang-siot","싸"],["ㅉ","jj","Ssang-jieut","짜"]
+  ],
+  "Vokal Dasar (10)": [
+    ["ㅏ","a","A","아"],["ㅑ","ya","Ya","야"],["ㅓ","eo","Eo","어"],["ㅕ","yeo","Yeo","여"],
+    ["ㅗ","o","O","오"],["ㅛ","yo","Yo","요"],["ㅜ","u","U","우"],["ㅠ","yu","Yu","유"],
+    ["ㅡ","eu","Eu","으"],["ㅣ","i","I","이"]
+  ],
+  "Vokal Gabungan (11)": [
+    ["ㅐ","ae","Ae","애"],["ㅒ","yae","Yae","얘"],["ㅔ","e","E","에"],["ㅖ","ye","Ye","예"],
+    ["ㅘ","wa","Wa","와"],["ㅙ","wae","Wae","왜"],["ㅚ","oe","Oe","외"],["ㅝ","wo","Wo","워"],
+    ["ㅞ","we","We","웨"],["ㅟ","wi","Wi","위"],["ㅢ","ui","Ui","의"]
+  ]
+};
+
+const aturanBatchim = [
+  {j:"1. Aturan 7 Bunyi Konsonan Akhir (Batchim)", d:"Semua konsonan di bawah suku kata hanya dibaca menjadi 7 bunyi dasar:", ex:[["밖 → 박 [bak]","Luar"],["옷 → 옫 [ot]","Baju"],["꽃 → 꼳 [kkot]","Bunga"],["앞 → 압 [ap]","Depan"]]},
+  {j:"2. Hukum Penghubung (연음화)", d:"Jika batchim bertemu vokal (ㅇ), bunyi batchim pindah menggantikan ㅇ:", ex:[["작업 [ja-geop]","Pekerjaan"],["한국어 [han-gu-geo]","Bhs Korea"],["먹어요 [meo-geo-yo]","Makan"],["닫으세요 [da-deu-se-yo]","Tutuplah"]]},
+  {j:"3. Perubahan Bunyi ㅎ (Aspirasi)", d:"Konsonan ㄱ, ㄷ, ㅂ, ㅈ bertemu ㅎ berubah menjadi bunyi tebal ㅋ, ㅌ, ㅍ, ㅊ:", ex:[["좋다 [조타 / jo-ta]","Bagus"],["많다 [만타 / man-ta]","Banyak"],["입학 [이팍 / i-pak]","Masuk sekolah"],["그렇지만 [그러치만]","Tetapi"]]},
+  {j:"4. Pelafalan Khusus ㄷ/ㅌ + 이 (Palatalisasi)", d:"Batchim ㄷ atau ㅌ yang bertemu huruf 이 dibaca menjadi 지 atau 치:", ex:[["같이 [가치 / ga-chi]","Bersama"],["굳이 [구지 / gu-ji]","Bersikeras"],["해돋이 [해도지]","Matahari terbit"]]},
+  {j:"5. Nasalisasi (ㅂ/ㄷ/ㄱ + ㄴ/ㅁ)", d:"Konsonan ㅂ→ㅁ, ㄷ→ㄴ, ㄱ→ㅇ jika bertemu konsonan ㄴ atau ㅁ:", ex:[["입니다 [임니다 / im-ni-da]","Adalah"],["감사합니다 [감사함니다]","Terima kasih"],["작년 [장년 / jang-nyeon]","Tahun lalu"],["있는 [인는 / in-neun]","Yang ada"]]}
+];
+
+let soalList=[], idx=0, skor=0, kataAktif='';
+function suara(t){if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.82;speechSynthesis.speak(u)}}
+function suaraSoal(){suara(kataAktif)}
+
+function setTab(t){
+  ['tHuruf','tBatchim','tTes'].forEach(id=>document.getElementById(id).classList.remove('aktif'));
+  ['viewHuruf','viewBatchim','viewTes'].forEach(id=>document.getElementById(id).classList.add('hide'));
+  if(t==='huruf'){document.getElementById('tHuruf').classList.add('aktif');document.getElementById('viewHuruf').classList.remove('hide');}
+  if(t==='batchim'){document.getElementById('tBatchim').classList.add('aktif');document.getElementById('viewBatchim').classList.remove('hide');}
+  if(t==='tes'){document.getElementById('tTes').classList.add('aktif');document.getElementById('viewTes').classList.remove('hide');}
+}
+
+function renderMateri(){
+  let htmlH='';
+  for(const [judul,list] of Object.entries(dataHuruf)){
+    htmlH+=`<div class="sec-title">${judul}</div><div class="grid-hg">`+
+      list.map(x=>`<div class="card-hg" onclick="suara('${x[3]}')"><span class="hg-char">${x[0]}</span><span class="hg-rom">${x[1]}</span><span class="hg-name">${x[2]}</span></div>`).join('')+`</div>`;
+  }
+  document.getElementById('viewHuruf').innerHTML=htmlH;
+
+  document.getElementById('viewBatchim').innerHTML=aturanBatchim.map(r=>`
+    <div class="rule-card">
+      <div class="rule-title">${r.j}</div>
+      <div class="rule-desc">${r.d}</div>
+      <div class="ex-row">${r.ex.map(e=>`<button class="ex-chip" onclick="suara('${e[0].split(' ')[0]}')">🔊 ${e[0]} (${e[1]})</button>`).join('')}</div>
+    </div>`).join('');
+}
+
+const bankTes = [
+  {h:"ㄱ",b:"g / k"},{h:"ㄴ",b:"n"},{h:"ㄷ",b:"d / t"},{h:"ㄹ",b:"r / l"},{h:"ㅁ",b:"m"},
+  {h:"ㅂ",b:"b / p"},{h:"ㅅ",b:"s"},{h:"ㅈ",b:"j"},{h:"ㅊ",b:"ch"},{h:"ㅎ",b:"h"},
+  {h:"ㅏ",b:"a"},{h:"ㅓ",b:"eo"},{h:"ㅗ",b:"o"},{h:"ㅜ",b:"u"},{h:"ㅡ",b:"eu"},{h:"ㅣ",b:"i"},
+  {h:"좋다",b:"jo-ta (dibaca 조타)"},{h:"같이",b:"ga-chi (dibaca 가치)"},{h:"입니다",b:"im-ni-da (dibaca 임니다)"},{h:"작업",b:"ja-geop (dibaca 자겁)"}
+];
+const acak = a => a.slice().sort(()=>Math.random()-0.5);
+
+function mulaiTes(){
+  setTab('tes');
+  document.getElementById('tesPlay').classList.remove('hide');
+  document.getElementById('tesResult').classList.add('hide');
+  soalList = acak(bankTes).map(item=>{
+    const salah = acak(bankTes.filter(x=>x.b!==item.b)).slice(0,3).map(x=>x.b);
+    return {h:item.h, j:item.b, opsi:acak([item.b,...salah])};
+  });
+  idx=0; skor=0; tampilSoal();
+}
+
+function tampilSoal(){
+  const s=soalList[idx]; kataAktif=s.h;
+  document.getElementById('qNo').innerText=`Soal ${idx+1} / ${soalList.length}`;
+  document.getElementById('qSkor').innerText=`Benar: ${skor}`;
+  document.getElementById('qWord').innerText=s.h;
+  document.getElementById('qChoices').innerHTML=s.opsi.map((o,i)=>`<button class="ans-btn" onclick="cek(${i},this)">${o}</button>`).join('');
+}
+
+function cek(i,btn){
+  const s=soalList[idx], btns=document.querySelectorAll('.ans-btn');
+  btns.forEach(b=>b.disabled=true);
+  if(s.opsi[i]===s.j){btn.classList.add('benar');skor++;}
+  else{btn.classList.add('salah');btns.forEach((b,k)=>{if(s.opsi[k]===s.j)b.classList.add('benar')});}
+  suara(s.h);
+  setTimeout(()=>{idx++;if(idx<soalList.length)tampilSoal();else{
+    document.getElementById('tesPlay').classList.add('hide');
+    document.getElementById('tesResult').classList.remove('hide');
+    document.getElementById('resScore').innerText=`${Math.round((skor/soalList.length)*100)} / 100`;
+    document.getElementById('resDesc').innerText=`Kamu menjawab benar ${skor} dari ${soalList.length} soal Hangeul & Batchim.`;
+  }},1000);
+}
+
+renderMateri();
+</script>
+</body>
+</html>
