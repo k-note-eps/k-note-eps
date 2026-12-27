@@ -442,3 +442,5 @@ const dataBab = {
     { k: "갈색", i: "Warna cokelat", img: "bab15_2.jpg", crop: [75.0, 68.5, 4.8] }
   ]
 };
+  
+

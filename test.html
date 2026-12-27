@@ -12,13 +12,17 @@
     select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 15px; background: white; font-weight: bold; margin-bottom: 16px; }
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 24px; }
     .card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.06); text-align: center; padding-bottom: 12px; border: 1px solid #e2e8f0; }
-    .card img { width: 100%; height: 120px; object-fit: contain; background: #fff; padding-top: 8px; box-sizing: border-box; }
+    .img-box { width: 100%; height: 125px; overflow: hidden; background: #fff; position: relative; display: flex; align-items: center; justify-content: center; }
+    .card img { width: 100%; height: 100%; object-fit: contain; background: #fff; padding-top: 8px; box-sizing: border-box; }
+    .card img.cropped { width: 100%; height: auto; padding-top: 0; transform-origin: 0 0; position: absolute; top: 0; left: 0; }
     .korea { font-size: 18px; font-weight: bold; color: #0f172a; margin: 8px 0 2px; }
     .indo { font-size: 13px; color: #475569; margin: 0 0 8px; padding: 0 4px; }
     .btn-audio { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; cursor: pointer; }
     .btn-tes { width: 100%; padding: 14px; background: #16a34a; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; position: sticky; bottom: 16px; }
     .quiz-box { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); text-align: center; }
-    .quiz-img { width: 100%; max-width: 240px; height: 180px; object-fit: contain; border-radius: 10px; border: 2px solid #e2e8f0; margin: 12px auto; display: block; background: #fff; padding: 8px; box-sizing: border-box; }
+    .quiz-img-box { width: 220px; height: 170px; border-radius: 10px; border: 2px solid #e2e8f0; margin: 12px auto; overflow: hidden; background: #fff; position: relative; }
+    .quiz-img { width: 100%; height: 100%; object-fit: contain; display: block; background: #fff; padding: 8px; box-sizing: border-box; }
+    .quiz-img.cropped { width: 100%; height: auto; padding: 0; transform-origin: 0 0; position: absolute; top: 0; left: 0; }
     .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
     .opt-btn { padding: 14px 8px; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 18px; font-weight: bold; color: #1e293b; cursor: pointer; }
     .ok { background: #dcfce7 !important; border-color: #16a34a !important; color: #15803d !important; }
@@ -29,7 +33,7 @@
 </head>
 <body>
   <div class="header">
-    <a href="index.html?beranda=1" onclick="sessionStorage.setItem('keBeranda','1')" style="ISI_STYLE_ASLI_KAMU">⬅️ Kembali ke Halaman Beranda</a>
+    <a href="../K-Note EPS.html" style="display:inline-block; background:rgba(255,255,255,0.2); color:white; padding:6px 12px; border-radius:8px; text-decoration:none; font-size:13px; font-weight:bold; margin-bottom:10px;">⬅️ Kembali ke Menu Utama</a>
     <h2>📚 Kosakata Bergambar EPS-TOPIK</h2>
     <p>Hafalkan per bab, lalu uji ingatan tanpa arti Indonesia</p>
   </div>
@@ -62,7 +66,9 @@
       <span id="infoSkor">Benar: 0</span>
     </div>
     <p style="margin:12px 0 4px; font-weight:bold;">Apa kosakata Korea untuk gambar ini?</p>
-    <img id="gambarSoal" class="quiz-img" src="" alt="Soal">
+    <div class="quiz-img-box">
+      <img id="gambarSoal" class="quiz-img" src="" alt="Soal">
+    </div>
     <div class="opt-grid" id="wadahPilihan"></div>
     <button class="btn-back" onclick="kembaliBelajar()">⬅️ Kembali ke Hafalan</button>
   </div>
@@ -78,14 +84,24 @@
   <script>
     let soal = [], idx = 0, skor = 0, klik = true;
 
+    function gayaCrop(item) {
+      if (!item.crop) return '';
+      const [x, y, z] = item.crop;
+      return `transform: scale(${z}) translate(-${x}%, -${y}%);`;
+    }
+
     function muatBab() {
       const bab = document.getElementById('pilihBab').value;
       const wadah = document.getElementById('wadahKartu');
       wadah.innerHTML = '';
       dataBab[bab].forEach(item => {
+        const cls = item.crop ? 'cropped' : '';
+        const stl = gayaCrop(item);
         wadah.innerHTML += `
           <div class="card">
-            <img src="gambar/${item.img}" alt="${item.k}">
+            <div class="img-box">
+              <img src="${item.img}" alt="${item.k}" class="${cls}" style="${stl}">
+            </div>
             <div class="korea">${item.k}</div>
             <div class="indo">${item.i}</div>
             <button class="btn-audio" onclick="ucapkan('${item.k}')">🔊 Dengar</button>
@@ -109,7 +125,10 @@
       const bab = document.getElementById('pilihBab').value;
       document.getElementById('infoSoal').innerText = `Soal ${idx + 1} / ${soal.length}`;
       document.getElementById('infoSkor').innerText = `Benar: ${skor}`;
-      document.getElementById('gambarSoal').src = 'gambar/' + s.img;
+      const gSoal = document.getElementById('gambarSoal');
+      gSoal.src = s.img;
+      gSoal.className = s.crop ? 'quiz-img cropped' : 'quiz-img';
+      gSoal.style.cssText = gayaCrop(s);
 
       let opsi = [s.k];
       let lain = dataBab[bab].filter(x => x.k !== s.k).map(x => x.k).sort(() => Math.random() - 0.5);
