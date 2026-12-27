@@ -126,7 +126,7 @@
       document.getElementById('infoSoal').innerText = `Soal ${idx + 1} / ${soal.length}`;
       document.getElementById('infoSkor').innerText = `Benar: ${skor}`;
       const gSoal = document.getElementById('gambarSoal');
-      gSoal.src = s.img;
+      gSoal.src = "gambar/" + s.img;
       gSoal.className = s.crop ? 'quiz-img cropped' : 'quiz-img';
       gSoal.style.cssText = gayaCrop(s);
 
