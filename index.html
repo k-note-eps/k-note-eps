@@ -179,7 +179,8 @@ function render(){
   $('list').innerHTML='';$('tot').innerText=data.length;
   data.forEach((x,i)=>$('list').innerHTML+=`<li><div><strong>${x.hangul}</strong> (${x.roman}) - ${x.arti}<span class="tgl">${x.tglBuat} • ${x.lulusMingguan?'Lulus Mingguan':x.lulusHarian?'Tunggu Hari Ke-7':'Uji Besok'}</span></div><div class="aksi"><button style="background:#e0f2fe;color:#0369a1" onclick="suara('${x.hangul}')">🔊</button><button style="background:#fee2e2;color:#b91c1c" onclick="hapus(${i})">✕</button></div></li>`);
 }
-if (window.location.hash === '#beranda') {
+if (window.location.hash === '#beranda' || window.location.search.includes('beranda=1') || sessionStorage.getItem('keBeranda') === '1') {
+  sessionStorage.removeItem('keBeranda');
   sembunyi();
   $('beranda').classList.remove('hide');
 }
