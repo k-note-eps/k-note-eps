@@ -776,12 +776,80 @@ const dataBab = {
     { k: "참석하다", i: "Menghadiri", img: "bab27_2.jpg", crop: [51.0, 70.0, 4.4] },
     { k: "축하하다", i: "Memberi selamat", img: "bab27_2.jpg", crop: [75.0, 70.0, 4.4] }
   ],
-  
-
-
-
-
-
+    bab28: [
+    { k: "한복을 입다", i: "Memakai hanbok (pakaian tradisional)", img: "bab28_1.jpg", crop: [3.0, 15.0, 4.6] },
+    { k: "세배하다", i: "Melakukan sujud salam Tahun Baru (Sebae)", img: "bab28_1.jpg", crop: [26.0, 15.0, 4.6] },
+    { k: "덕담을 하다", i: "Memberi ucapan doa / nasihat baik", img: "bab28_1.jpg", crop: [56.0, 17.0, 4.8] },
+    { k: "덕담을 듣다", i: "Mendengar ucapan doa / nasihat baik", img: "bab28_1.jpg", crop: [77.0, 17.0, 4.8] },
+    { k: "차례를 지내다", i: "Melakukan upacara penghormatan leluhur", img: "bab28_1.jpg", crop: [3.0, 41.0, 4.6] },
+    { k: "떡국을 먹다", i: "Makan tteokguk (sup kue beras)", img: "bab28_1.jpg", crop: [26.0, 41.0, 4.6] },
+    { k: "세뱃돈을 주다", i: "Memberi angpao / uang Tahun Baru", img: "bab28_1.jpg", crop: [56.0, 41.0, 4.8] },
+    { k: "세뱃돈을 받다", i: "Menerima angpao / uang Tahun Baru", img: "bab28_1.jpg", crop: [77.0, 41.0, 4.8] },
+    { k: "절하다", i: "Membungkuk / bersujud hormat", img: "bab28_1.jpg", crop: [3.0, 72.0, 4.6] },
+    { k: "윷놀이", i: "Permainan tradisional Yunnori", img: "bab28_1.jpg", crop: [31.0, 72.0, 4.8] },
+    { k: "제기차기", i: "Permainan sepak bulu (Jegichagi)", img: "bab28_1.jpg", crop: [53.0, 72.0, 4.8] },
+    { k: "연날리기", i: "Bermain layang-layang", img: "bab28_1.jpg", crop: [75.0, 72.0, 4.8] },
+    { k: "고향에 내려가다", i: "Pulang ke kampung halaman", img: "bab28_2.jpg", crop: [3.0, 15.0, 4.4] },
+    { k: "부모님을 찾아뵙다", i: "Mengunjungi orang tua", img: "bab28_2.jpg", crop: [27.0, 15.0, 4.4] },
+    { k: "친척집에 가다", i: "Pergi ke rumah kerabat / saudara", img: "bab28_2.jpg", crop: [51.0, 15.0, 4.4] },
+    { k: "성묘하다", i: "Berziarah ke makam leluhur", img: "bab28_2.jpg", crop: [75.0, 15.0, 4.4] },
+    { k: "추석 음식을 장만하다", i: "Menyiapkan makanan Chuseok", img: "bab28_2.jpg", crop: [14.0, 41.0, 4.4] },
+    { k: "송편을 만들다", i: "Membuat kue bulan (Songpyeon)", img: "bab28_2.jpg", crop: [39.0, 41.0, 4.4] },
+    { k: "차례상을 차리다", i: "Menata meja sesaji upacara leluhur", img: "bab28_2.jpg", crop: [64.0, 41.0, 4.4] },
+    { k: "줄다리기", i: "Tarik tambang", img: "bab28_2.jpg", crop: [3.0, 72.0, 4.6] },
+    { k: "강강술래", i: "Tarian lingkaran tradisional Ganggangsullae", img: "bab28_2.jpg", crop: [24.0, 72.0, 4.6] },
+    { k: "보름달을 보다", i: "Melihat bulan purnama", img: "bab28_2.jpg", crop: [51.0, 66.0, 4.4] },
+    { k: "소원을 빌다", i: "Memanjatkan harapan / permohonan", img: "bab28_2.jpg", crop: [75.0, 66.0, 4.4] }
+  ],
+    bab29: [
+    { k: "떠들다", i: "Membuat gaduh / berisik", img: "bab29_1.jpg", crop: [2.0, 11.0, 4.4] },
+    { k: "뛰어다니다", i: "Berlari-larian", img: "bab29_1.jpg", crop: [26.5, 11.0, 4.4] },
+    { k: "새치기하다", i: "Menyerobot antrean", img: "bab29_1.jpg", crop: [51.0, 11.0, 4.4] },
+    { k: "침을 뱉다", i: "Meludah sembarangan", img: "bab29_1.jpg", crop: [75.5, 11.0, 4.4] },
+    { k: "담배를 피우다", i: "Merokok", img: "bab29_1.jpg", crop: [2.0, 40.0, 4.4] },
+    { k: "담배꽁초를 버리다", i: "Membuang puntung rokok", img: "bab29_1.jpg", crop: [26.5, 40.0, 4.4] },
+    { k: "무단 횡단을 하다", i: "Menyeberang jalan sembarangan", img: "bab29_1.jpg", crop: [51.0, 40.0, 4.4] },
+    { k: "신호를 위반하다", i: "Melanggar rambu lalu lintas", img: "bab29_1.jpg", crop: [75.5, 40.0, 4.4] },
+    { k: "(주차 금지 구역에) 주차하다", i: "Parkir (di area dilarang parkir)", img: "bab29_1.jpg", crop: [2.0, 69.0, 4.4] },
+    { k: "음식물을 반입하다", i: "Membawa masuk makanan/minuman", img: "bab29_1.jpg", crop: [26.5, 69.0, 4.4] },
+    { k: "전시품을 만지다", i: "Menyentuh barang pameran", img: "bab29_1.jpg", crop: [51.0, 69.0, 4.4] },
+    { k: "손을 흔들다", i: "Melambaikan tangan (ke orang tua)", img: "bab29_2.jpg", crop: [4.0, 18.0, 4.8] },
+    { k: "반말을 하다", i: "Berbicara bahasa kasar / non-formal", img: "bab29_2.jpg", crop: [26.0, 18.0, 4.8] },
+    { k: "다리를 꼬고 앉다", i: "Duduk menyilangkan kaki", img: "bab29_2.jpg", crop: [4.0, 44.0, 4.8] },
+    { k: "이름을 부르다", i: "Memanggil nama langsung (tanpa gelar)", img: "bab29_2.jpg", crop: [26.0, 44.0, 4.8] },
+    { k: "한 손으로 물건을 주다", i: "Memberikan barang dengan satu tangan", img: "bab29_2.jpg", crop: [4.0, 70.0, 4.8] },
+    { k: "소리를 내다", i: "Mengeluarkan suara (mengecap saat makan)", img: "bab29_2.jpg", crop: [53.0, 18.0, 4.8] },
+    { k: "밥그릇을 들고 먹다", i: "Makan sambil mengangkat mangkuk nasi", img: "bab29_2.jpg", crop: [75.0, 18.0, 4.8] },
+    { k: "코를 풀다", i: "Membuang ingus (di meja makan)", img: "bab29_2.jpg", crop: [53.0, 44.0, 4.8] },
+    { k: "수저를 같이 들다", i: "Memegang sendok & sumpit bersamaan", img: "bab29_2.jpg", crop: [75.0, 44.0, 4.8] },
+    { k: "어른보다 먼저 식사하다", i: "Makan mendahului orang yang lebih tua", img: "bab29_2.jpg", crop: [53.0, 70.0, 4.8] }
+  ],
+    bab30: [
+    { k: "경기장", i: "Stadion / Arena pertandingan", img: "bab30_1.jpg", crop: [2.0, 12.0, 4.4] },
+    { k: "관람하다", i: "Menonton / Menyaksikan", img: "bab30_1.jpg", crop: [26.5, 12.0, 4.4] },
+    { k: "관중", i: "Penonton", img: "bab30_1.jpg", crop: [51.0, 12.0, 4.4] },
+    { k: "관중석", i: "Kursi penonton / Tribun", img: "bab30_1.jpg", crop: [75.5, 12.0, 4.4] },
+    { k: "프로 팀", i: "Tim profesional", img: "bab30_1.jpg", crop: [2.0, 42.0, 4.4] },
+    { k: "응원단", i: "Tim pemandu sorak / Suporter", img: "bab30_1.jpg", crop: [26.5, 42.0, 4.4] },
+    { k: "응원가", i: "Lagu penyemangat / Yel-yel", img: "bab30_1.jpg", crop: [51.0, 42.0, 4.4] },
+    { k: "응원하다", i: "Mendukung / Bersorak", img: "bab30_1.jpg", crop: [75.5, 42.0, 4.4] },
+    { k: "유니폼", i: "Seragam / Jersey", img: "bab30_1.jpg", crop: [2.0, 72.0, 4.4] },
+    { k: "팬 클럽", i: "Klub penggemar (Fan club)", img: "bab30_1.jpg", crop: [26.5, 72.0, 4.4] },
+    { k: "입장권", i: "Tiket masuk", img: "bab30_1.jpg", crop: [51.0, 72.0, 4.4] },
+    { k: "예매하다", i: "Memesan tiket lebih awal", img: "bab30_1.jpg", crop: [75.5, 72.0, 4.4] },
+    { k: "K-팝", i: "K-pop (Musik pop Korea)", img: "bab30_2.jpg", crop: [2.0, 12.0, 4.4] },
+    { k: "K-댄스", i: "K-dance (Tarian pop Korea)", img: "bab30_2.jpg", crop: [26.5, 12.0, 4.4] },
+    { k: "K-드라마", i: "K-drama (Drama Korea)", img: "bab30_2.jpg", crop: [51.0, 12.0, 4.4] },
+    { k: "K-푸드", i: "K-food (Makanan Korea)", img: "bab30_2.jpg", crop: [75.5, 12.0, 4.4] },
+    { k: "K-뷰티", i: "K-beauty (Kecantikan & skincare Korea)", img: "bab30_2.jpg", crop: [2.0, 42.0, 4.4] },
+    { k: "K-웹툰", i: "K-webtoon (Komik digital Korea)", img: "bab30_2.jpg", crop: [26.5, 42.0, 4.4] },
+    { k: "K-예능", i: "K-variety show (Acara hiburan Korea)", img: "bab30_2.jpg", crop: [51.0, 42.0, 4.4] },
+    { k: "가수", i: "Penyanyi", img: "bab30_2.jpg", crop: [75.5, 42.0, 4.4] },
+    { k: "아이돌", i: "Idola K-pop (Idol)", img: "bab30_2.jpg", crop: [2.0, 72.0, 4.4] },
+    { k: "배우", i: "Aktor / Aktris", img: "bab30_2.jpg", crop: [26.5, 72.0, 4.4] },
+    { k: "인기를 끌다", i: "Menarik perhatian / Populer", img: "bab30_2.jpg", crop: [51.0, 72.0, 4.4] },
+    { k: "영향을 주다", i: "Memberi pengaruh", img: "bab30_2.jpg", crop: [75.5, 72.0, 4.4] }
+  ]
 };
 
   
