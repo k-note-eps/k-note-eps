@@ -440,7 +440,34 @@ const dataBab = {
     { k: "까만색", i: "Warna hitam", img: "bab15_2.jpg", crop: [28.0, 68.5, 4.8] },
     { k: "하얀색", i: "Warna putih", img: "bab15_2.jpg", crop: [51.5, 68.5, 4.8] },
     { k: "갈색", i: "Warna cokelat", img: "bab15_2.jpg", crop: [75.0, 68.5, 4.8] }
+  ],
+  bab16: [
+   { k: "아파트", i: "Apartemen", img: "bab16_1.jpg", crop: [2.5, 9.5, 4.6] },
+    { k: "빌라", i: "Vila / Apartemen kecil", img: "bab16_1.jpg", crop: [26.8, 9.5, 4.6] },
+    { k: "주택", i: "Rumah tapak", img: "bab16_1.jpg", crop: [51.2, 9.5, 4.6] },
+    { k: "오피스텔", i: "Officetel", img: "bab16_1.jpg", crop: [75.5, 9.5, 4.6] },
+    { k: "기숙사", i: "Asrama", img: "bab16_1.jpg", crop: [2.5, 30.0, 4.6] },
+    { k: "원룸", i: "Kamar studio (one-room)", img: "bab16_1.jpg", crop: [26.8, 30.0, 4.6] },
+    { k: "고시원", i: "Kos kecil (gosiwon)", img: "bab16_1.jpg", crop: [53.5, 30.0, 3.3] },
+    { k: "부동산에 가다", i: "Pergi ke agen properti", img: "bab16_1.jpg", crop: [5.5, 55.5, 4.4] },
+    { k: "집을 알아보다", i: "Mencari tahu info rumah", img: "bab16_1.jpg", crop: [39.5, 55.5, 4.4] },
+    { k: "집을 보다", i: "Melihat kondisi rumah", img: "bab16_1.jpg", crop: [73.5, 55.5, 4.4] },
+    { k: "계약하다 / 계약금을 내다", i: "Menandatangani kontrak / Membayar uang muka", img: "bab16_1.jpg", crop: [39.5, 78.0, 4.4] },
+    { k: "이사하다", i: "Pindah rumah", img: "bab16_1.jpg", crop: [5.5, 78.0, 4.4] },
+    { k: "넓다", i: "Luas", img: "bab16_2.jpg", crop: [17.5, 9.0, 4.8] },
+    { k: "깨끗하다", i: "Bersih", img: "bab16_2.jpg", crop: [41.5, 9.0, 4.8] },
+    { k: "조용하다", i: "Tenang / Sepi", img: "bab16_2.jpg", crop: [65.5, 9.0, 4.8] },
+    { k: "좁다", i: "Sempit", img: "bab16_2.jpg", crop: [17.5, 34.5, 4.8] },
+    { k: "더럽다", i: "Kotor", img: "bab16_2.jpg", crop: [41.5, 34.5, 4.8] },
+    { k: "시끄럽다", i: "Berisik / Ramai", img: "bab16_2.jpg", crop: [65.5, 34.5, 4.8] },
+    { k: "교통이 편리하다", i: "Transportasinya nyaman / praktis", img: "bab16_2.jpg", crop: [4.8, 55.5, 3.8] },
+    { k: "교통이 불편하다", i: "Transportasinya tidak nyaman / repot", img: "bab16_2.jpg", crop: [4.8, 79.0, 3.8] },
+    { k: "전망이 좋다", i: "Pemandangannya bagus", img: "bab16_2.jpg", crop: [37.5, 55.5, 4.2] },
+    { k: "전망이 나쁘다", i: "Pemandangannya buruk", img: "bab16_2.jpg", crop: [37.5, 79.0, 4.2] },
+    { k: "편의 시설이 많다", i: "Fasilitas umumnya banyak", img: "bab16_2.jpg", crop: [68.5, 55.5, 4.0] },
+    { k: "편의 시설이 부족하다", i: "Fasilitas umumnya kurang / minim", img: "bab16_2.jpg", crop: [68.5, 79.0, 4.0] }
   ]
 };
+
   
 
